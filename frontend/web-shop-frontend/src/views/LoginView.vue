@@ -1,0 +1,104 @@
+<script setup lang="ts">
+import BaseFormContainer from "@/components/BaseFormContainer.vue";
+import BaseHeaderTitle from "@/components/BaseHeaderTitle.vue";
+import BaseForm from "@/components/BaseForm.vue";
+import BaseFormLabel from "@/components/BaseFormLabel.vue";
+import BaseButton from "@/components/BaseButton.vue";
+import {ref} from "vue";
+import {useRouter} from "vue-router";
+import {useAdminStore} from "@/stores/admin";
+import BaseTitle from "@/components/BaseTitle.vue";
+import BaseText from "@/components/BaseText.vue";
+
+const showPassword = ref(false);
+const adminStore = useAdminStore();
+const username = ref("");
+const password = ref("");
+const errorMessage = ref("");
+const router = useRouter();
+
+const handleLogin = () => {
+  const success = adminStore.login(username.value, password.value);
+  if(success){
+    errorMessage.value = "";
+    router.push("/admin");
+  } else {
+    errorMessage.value = "Invalid username or password. Please try again.";
+  }
+};
+</script>
+
+<template>
+  <video autoplay muted loop playsinline class="background-video">
+    <source src="../assets/video/login-video.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <BaseTitle class="overlay-title">Admin</BaseTitle>
+  <BaseText class="overlay-text">
+    <em>This area is for administrators only.<br> Please sign in to view orders and manage products.</em>
+  </BaseText>
+  <BaseFormContainer>
+    <BaseHeaderTitle class="base-header-title">Login</BaseHeaderTitle>
+    <BaseForm @submit.prevent="handleLogin">
+      <BaseFormLabel for="username">Username:</BaseFormLabel>
+      <input v-model="username" type="text" id="username"/>
+      <BaseFormLabel for="password">Password:</BaseFormLabel>
+        <input v-model="password" :type="showPassword ? 'text' : 'password'" id="password"/>
+      <div class="show-password">
+        <input type="checkbox" v-model="showPassword" />
+        <p>show password</p>
+      </div>
+      <BaseButton type="submit">Login</BaseButton>
+      <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
+    </BaseForm>
+  </BaseFormContainer>
+</template>
+
+<style scoped>
+.background-video {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.4);
+}
+
+.base-header-title {
+  text-align: center;
+}
+
+input {
+  padding: 0.8rem;
+  border: 1px solid #344F1F;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.show-password {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+p {
+  color: #5f7c43;
+}
+
+.overlay-title {
+  margin-top: 2rem;
+}
+
+.overlay-text {
+  color: #F9F5F0;
+}
+
+.error-message {
+  color: #e74c3c;
+  text-align: center;
+  font-weight: 500;
+}
+</style>

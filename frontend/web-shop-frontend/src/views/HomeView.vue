@@ -1,0 +1,62 @@
+<script setup lang="ts">
+import BaseButton from '@/components/BaseButton.vue'
+import { useRouter } from 'vue-router'
+import BaseTitle from "@/components/BaseTitle.vue";
+import BaseText from "@/components/BaseText.vue";
+
+const router = useRouter();
+
+const goToAboutPage = () => {
+  router.push('/about')
+}
+</script>
+
+<template>
+  <div class="home-page">
+    <video autoplay muted loop playsinline class="background-video">
+      <source src="../assets/video/background-video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="overlay">
+      <BaseTitle>Northwind</BaseTitle>
+      <BaseText>
+        Discover our curated selection of products from Northwind.
+        From beverages to baked goods, everything is carefully chosen for quality and variety.
+        Find exactly what you need for your kitchen and enjoy competitive prices.
+      </BaseText>
+      <BaseButton @click="goToAboutPage">Start</BaseButton>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.home-page {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #F9F5F0;
+}
+
+.background-video {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.5);
+}
+
+.overlay {
+  z-index: 1;
+  max-width: 700px;
+  padding: 1rem;
+}
+</style>

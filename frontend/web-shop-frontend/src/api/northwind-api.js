@@ -1,0 +1,46 @@
+export async function fetchProducts(limit = 10, offset = 0, category = "", name = "", sort = "") {
+    let PRODUCTS_URL = `http://localhost:3000/products?limit=${limit}&offset=${offset}`;
+
+    if (category) PRODUCTS_URL += `&category=${encodeURIComponent(category)}`;
+    if (name) PRODUCTS_URL += `&name=${encodeURIComponent(name)}`;
+    if (sort) PRODUCTS_URL += `&sort=${encodeURIComponent(sort)}`;
+
+    const res = await fetch(PRODUCTS_URL);
+    const data = await res.json();
+    return {
+        items: data.items,
+        total: data.total
+    };
+}
+
+export async function fetchEmployees(){
+    let EMPLOYEES_URL = `http://localhost:3000/employees`;
+
+    const res = await fetch(EMPLOYEES_URL);
+    return await res.json();
+}
+
+export async function fetchOrders(){
+    let ORDERS_URL = `http://localhost:3000/orders`;
+
+    const res = await fetch(ORDERS_URL);
+    return await res.json();
+}
+
+export async function fetchRatings(productId) {
+    const RATINGS_URL = `http://localhost:3000/ratings/${productId}`;
+
+    const res = await fetch(RATINGS_URL);
+    return await res.json();
+}
+
+export async function addRating(productId, rating) {
+    const ADD_RATING_URL = `http://localhost:3000/ratings`;
+
+    const res = await fetch(ADD_RATING_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product_id: productId, rating })
+    });
+    return await res.json();
+}

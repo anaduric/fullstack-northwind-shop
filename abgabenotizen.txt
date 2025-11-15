@@ -1,0 +1,79 @@
+                                                                    USE northwind;
+
+                                                                    CREATE TABLE ratings (
+                                                                      id INT AUTO_INCREMENT PRIMARY KEY,
+                                                                      product_id INT NOT NULL,
+                                                                      rating TINYINT NOT NULL,
+                                                                      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                                                      FOREIGN KEY (product_id) REFERENCES products(id)
+                                                                    );
+
+2025-10-27: Grundeinrichtung, Grundstruktur
+
+In meinem Projekt gibt es zwei Hauptordner:
+backend/ für das Express-Backend ✓
+frontend/ für das Vue-Frontend ✓
+
+Beide Teile lassen sich mit npm run dev starten und laufen auf unterschiedlichen Ports,
+sodass Backend und Frontend gleichzeitig parallel arbeiten können. ✓
+
+Das Backend mit Express wurde für die Products-API eingerichtet. ✓
+
+Im Frontend wird über fetch auf die API zugegriffen, sodass die Daten dynamisch angezeigt werden können. ✓
+Zudem wurde eine wiederverwendbare Base-Navbar erstellt. ✓
+
+
+2025-10-30: Warenkorb-Funktion & Produktseite
+
+Im Frontend wurde ein neuer Pinia-Store für den Warenkorb (Cart) erstellt.
+Produkte können direkt aus der Produktliste in den Warenkorb hinzugefügt werden.
+Im Warenkorb (/cart) werden alle hinzugefügten Produkte mit Preis, Menge und Gesamtpreis angezeigt.
+Mengen können angepasst oder Produkte entfernt werden. ✓
+
+Ein Mini-Cart in der Seitenleiste zeigt die aktuelle Anzahl der Produkte im Warenkorb an.
+Auf der Produktseite wurde ein Button „Go to Cart“ ergänzt, der direkt zur Warenkorb-Ansicht führt. ✓
+
+Der BaseButton wurde überarbeitet (disabled). ✓
+
+Das Layout der Produktseite und des Warenkorbs wurde optisch verbessert
+(einheitliche Farben, runde Buttons, klare Tabellenstruktur) ✓
+
+
+2025-10-31 bis 2025-11-03: Check-out & Bestellungen
+
+Im Frontend wurde auf der Route /cart ein Checkout-Button ergänzt, der zur Seite /checkout führt. ✓
+Auf der Checkout-Seite können Adressdaten eingegeben werden (Name, Stadt, PLZ, Adresse). ✓
+Über einen „Order“-Button werden die Bestelldaten (Adresse + Warenkorb) per POST-Request an /orders gesendet. ✓
+
+Im Backend wird der Request verarbeitet und es werden Einträge in den Tabellen orders und order_details erstellt. ✓
+Die Tabelle orders speichert unter anderem: order_date, ship_name, ship_city, ship_zip_postal_code, ship_address.
+Die Tabelle order_details enthält: order_id, product_id, quantity, unit_price. ✓
+
+Zusätzlich wurde grundlegendes Styling umgesetzt. ✓
+
+
+ERWEITERUNGEN (umgesetzt):
+
+Sortieren & Suche nach Produktnamen ✓
+
+Persistenter Warenkorb via localStorage ✓
+
+Admin-Routen (/admin/orders & /admin/products) mit zugehörigen API-Endpunkten ✓
+
+Automatisierte API-Tests (mind. 5 Routen & Methoden) mit npm run test ✓
+
+Mehrere Bestellungen in der aktuellen Browser-Session ermöglichen und alle bisherigen Bestellungen
+anzeigen ✓
+
+Login/Logout (Admin):
+    -eingeloggt: Zugriff auf "/admin" in der Navigationsleiste ✓
+    -ausgeloggt: kein Zugriff auf "/admin" ✓
+
+Neue Tabelle ratings in der DB, Bewertungen pro Produkt, Anzeige & Abgabe in ProductDetailsView.
+
+Einfache API-Authentifizierung (HTTP Basic Auth) ✓
+    → Nur Lesen von Produkten & Erstellen von Orders ohne Login möglich.
+    → Admin-Login (root / DeinSicheresPasswort) nötig für Produkt-Änderungen & Order-Übersicht.
+    → Login-/Logout-Status im Pinia-Store, Anzeige in Navbar angepasst.
+
+Neue ProductDetailsView mit Bewertungsanzeige & Rating-Funktion. ✓
