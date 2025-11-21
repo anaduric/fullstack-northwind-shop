@@ -2,7 +2,7 @@
 import {useProductsStore} from '@/stores/products'
 import {useCartStore} from '@/stores/cart'
 import {useOrderStore} from '@/stores/orders';
-import {onMounted} from 'vue'
+import {onMounted, onUnmounted} from 'vue'
 import {ref} from "vue";
 import {useRoute, useRouter} from "vue-router";
 import BaseButton from '@/components/BaseButton.vue'
@@ -18,7 +18,9 @@ const cartStore = useCartStore();
 const ordersStore = useOrderStore();
 const route = useRoute();
 const router = useRouter();
-const searchTerm = ref('')
+const searchTerm = ref('');
+const scrollMode = ref('pagination');
+
 
 function addProductToCart(product: string) {
   cartStore.addToCart(product);
@@ -53,6 +55,19 @@ function categoryChanged() {
   updateQuery()
 }
 
+function handleScroll() {
+  if (scrollMode.value === "infinite") {
+    const bottomOfWindow = window.innerHeight + window.scrollY >= document.documentElement.offsetHeight - 10;
+    if (bottomOfWindow && productsStore.hasNextPage()) {
+      productsStore.loadMoreProducts();
+    }
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("scroll", handleScroll);
+});
+
 onMounted(() => {
   if (route.query.sort) productsStore.sortOrder = route.query.sort
   if (route.query.name) productsStore.setSearch(route.query.name)
@@ -71,8 +86,13 @@ onMounted(() => {
       Enjoy our curated selection at competitive prices.
     </BaseHeaderText>
   </BaseHeader>
-  <div v-if="productsStore.status === 'success'" class="shop-container">
+  <div class="shop-container">
     <div class="filter">
+      <label for="scroll-mode">Scroll Mode:</label>
+      <select id="scroll-mode" v-model="scrollMode">
+        <option value="pagination">Pagination</option>
+        <option value="infinite">Infinite Scroll</option>
+      </select>
       <label for="category">Category:</label>
       <select id="category" v-model="productsStore.category"
               @change="categoryChanged">
@@ -168,17 +188,11 @@ onMounted(() => {
           </tbody>
         </BaseTable>
         <div class="pagination">
-          <BaseButton @click="productsStore.prevPage" :disabled="productsStore.offset === 0">
-            Previous
-          </BaseButton>
-          <span>
-        Page {{ productsStore.getCurrentPage() }} of {{ productsStore.getTotalPages() }}
-      </span>
-          <BaseButton
-              @click="productsStore.nextPage"
-              :disabled="!productsStore.hasNextPage()">
-            Next
-          </BaseButton>
+          <div v-if="scrollMode === 'pagination'" class="pagination">
+            <BaseButton @click="productsStore.prevPage" :disabled="productsStore.offset === 0">Previous</BaseButton>
+            <span>Page {{ productsStore.getCurrentPage() }} of {{ productsStore.getTotalPages() }}</span>
+            <BaseButton @click="productsStore.nextPage" :disabled="!productsStore.hasNextPage()">Next</BaseButton>
+          </div>
         </div>
       </template>
       <template v-else>
@@ -188,7 +202,6 @@ onMounted(() => {
       </template>
     </div>
     </div>
-  <div v-else class="loading">Loading...</div>
 </template>
 
 <style scoped>

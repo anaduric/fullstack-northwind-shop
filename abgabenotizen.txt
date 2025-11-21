@@ -77,3 +77,12 @@ Einfache API-Authentifizierung (HTTP Basic Auth) ✓
     → Login-/Logout-Status im Pinia-Store, Anzeige in Navbar angepasst.
 
 Neue ProductDetailsView mit Bewertungsanzeige & Rating-Funktion. ✓
+
+2025-11-21: Infinite Scroll + Pagination
+
+infinite scroll:
+    → auswählen zwischen infinite scroll und pagination
+    → loadMoreProducts() in products store
+    → reaktive Variable : scrollMode
+        → standard → pagination
+        → infinite scroll nur möglich wenn scrollMode === 'scroll'

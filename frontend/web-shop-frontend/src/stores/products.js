@@ -78,6 +78,16 @@ export const useProductsStore = defineStore("products", () => {
         }
     }
 
+    async function loadMoreProducts() {
+        if (offset.value + limit.value >= total.value) return;
+        offset.value += limit.value;
+        status.value = "loading";
+        const response = await fetchProducts(limit.value, offset.value, category.value, searchName.value, sortOrder.value);
+        products.value = [...products.value, ...response.items];
+        total.value = response.total;
+        status.value = "success";
+    }
+
     return {
         products,
         status,
@@ -97,6 +107,7 @@ export const useProductsStore = defineStore("products", () => {
         setSort,
         clearSearch,
         hasNextPage,
-        getProductById
+        getProductById,
+        loadMoreProducts
     };
 });
