@@ -88,6 +88,7 @@ onMounted(async () => {
   z-index: 2;
   text-align: center;
   color: #f9f5f0;
+  padding: 0 1rem;
 }
 
 .team {
@@ -163,5 +164,63 @@ onMounted(async () => {
 .email-phone-icons {
   width: 16px;
   height: 16px;
+}
+
+@media (max-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 40vh;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-full img {
+    height: 250px;
+  }
+
+  .team h2 {
+    font-size: 2rem;
+  }
+
+  .team-intro {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    height: 30vh;
+  }
+
+  .team h2 {
+    font-size: 1.5rem;
+  }
+
+  .team-intro {
+    font-size: 0.9rem;
+  }
+
+  .team-member h3 {
+    font-size: 1rem;
+  }
+
+  .job-title {
+    font-size: 0.9rem;
+  }
+
+  .email_and_phone {
+    font-size: 0.8rem;
+  }
+
+  .banner-full img {
+    height: 200px;
+  }
 }
 </style>

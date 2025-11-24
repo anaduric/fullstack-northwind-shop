@@ -162,5 +162,3 @@ onMounted(async () => {
   color: #344F1F;
 }
 </style>
-
-

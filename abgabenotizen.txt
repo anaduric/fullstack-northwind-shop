@@ -86,3 +86,8 @@ infinite scroll:
     → reaktive Variable : scrollMode
         → standard → pagination
         → infinite scroll nur möglich wenn scrollMode === 'scroll'
+
+2025-11-24: Refactoring ProductsTable & Admin-Produktverwaltung
+
+ProductsTable in wiederverwendbare Komponenten aufgeteilt (Order History, Mini Cart, Pagination).
+Admin-Store greift auf ProductsStore zu, lädt Produkte unabhängig von Filter/Sort der Kunden-Ansicht.
