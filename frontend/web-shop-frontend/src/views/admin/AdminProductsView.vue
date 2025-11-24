@@ -1,23 +1,22 @@
 <script setup>
 import {useAdminStore} from '@/stores/admin';
-import BaseHeaderTitle from "@/components/BaseHeaderTitle.vue";
-import BaseHeader from "@/components/BaseHeader.vue";
-import BaseHeaderText from "@/components/BaseHeaderText.vue";
+import BaseHeaderTitle from "@/components/base/BaseHeaderTitle.vue";
+import BaseHeader from "@/components/base/BaseHeader.vue";
+import BaseHeaderText from "@/components/base/BaseHeaderText.vue";
 import {onMounted} from "vue";
-import BaseButton from "@/components/BaseButton.vue";
-import BaseTableContainer from "@/components/BaseTableContainer.vue";
-import BaseTableData from "@/components/BaseTableData.vue";
-import BaseTable from "@/components/BaseTable.vue";
-import BaseTableHead from "@/components/BaseTableHead.vue";
+import BaseButton from "@/components/base/BaseButton.vue";
+import BaseTableContainer from "@/components/base/BaseTableContainer.vue";
+import BaseTableData from "@/components/base/BaseTableData.vue";
+import BaseTable from "@/components/base/BaseTable.vue";
+import BaseTableHead from "@/components/base/BaseTableHead.vue";
 import {useRouter} from "vue-router";
 
 const adminStore = useAdminStore();
 const router = useRouter();
 
 async function deleteProduct(id) {
-  if(!confirm("Are you sure you want to delete this product?")) return;
-
-  const headers = { "Content-Type": "application/json" };
+  if (!confirm("Are you sure you want to delete this product?")) return;
+  const headers = {"Content-Type": "application/json"};
 
   if (adminStore.isLoggedIn) {
     const credentials = btoa("root:DeinSicheresPasswort");
@@ -56,27 +55,18 @@ onMounted(adminStore.loadProductsForAdmin)
         </tr>
         </thead>
         <tbody>
-        <tr
-            v-for="product in adminStore.products"
-            :key="product.id"
-        >
+        <tr v-for="product in adminStore.products" :key="product.id">
           <BaseTableData>{{ product.product_name }}</BaseTableData>
           <BaseTableData>${{ Number(product.list_price).toFixed(2) }}</BaseTableData>
           <BaseTableData>{{ product.category }}</BaseTableData>
           <BaseTableData class="icon-btn-cell">
-            <img
-                src="https://img.icons8.com/?size=100&id=6697&format=png&color=000000"
-                alt="Edit"
-                class="icon-btn"
-                @click="router.push(`/admin/product-edit/${product.id}`)"
+            <img src="https://img.icons8.com/?size=100&id=6697&format=png&color=000000" alt="Edit" class="icon-btn"
+                 @click="router.push(`/admin/product-edit/${product.id}`)"
             />
           </BaseTableData>
           <BaseTableData class="icon-btn-cell">
-            <img
-                src="https://img.icons8.com/?size=100&id=47258&format=png&color=000000"
-                alt="Delete"
-                class="icon-btn"
-                @click="deleteProduct(product.id)"
+            <img src="https://img.icons8.com/?size=100&id=47258&format=png&color=000000" alt="Delete" class="icon-btn"
+                 @click="deleteProduct(product.id)"
             />
           </BaseTableData>
         </tr>
@@ -89,9 +79,7 @@ onMounted(adminStore.loadProductsForAdmin)
         <span>
           Page {{ adminStore.getCurrentPage() }} of {{ adminStore.getTotalPages() }}
         </span>
-        <BaseButton
-            @click="adminStore.nextPage"
-            :disabled="!adminStore.hasNextPage()">
+        <BaseButton @click="adminStore.nextPage" :disabled="!adminStore.hasNextPage()">
           Next
         </BaseButton>
       </div>

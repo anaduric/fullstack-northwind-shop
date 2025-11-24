@@ -3,10 +3,10 @@ import {useProductsStore} from '@/stores/products';
 import {useRatingsStore} from '@/stores/ratings';
 import {onMounted, ref} from "vue";
 import {useRoute} from "vue-router";
-import BaseButton from "@/components/BaseButton.vue";
-import BaseHeader from "@/components/BaseHeader.vue";
-import BaseHeaderTitle from "@/components/BaseHeaderTitle.vue";
-import BaseHeaderText from "@/components/BaseHeaderText.vue";
+import BaseButton from "@/components/base/BaseButton.vue";
+import BaseHeader from "@/components/base/BaseHeader.vue";
+import BaseHeaderTitle from "@/components/base/BaseHeaderTitle.vue";
+import BaseHeaderText from "@/components/base/BaseHeaderText.vue";
 
 const route = useRoute();
 const productsStore = useProductsStore();

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useOrderStore } from "@/stores/orders";
-import BaseButton from "@/components/BaseButton.vue";
-import BaseFormContainer from "@/components/BaseFormContainer.vue";
-import BaseForm from "@/components/BaseForm.vue";
-import BaseFormTitle from "@/components/BaseFormTitle.vue";
-import BaseFormLabel from "@/components/BaseFormLabel.vue";
+import BaseButton from "@/components/base/BaseButton.vue";
+import BaseFormContainer from "@/components/base/BaseFormContainer.vue";
+import BaseForm from "@/components/base/BaseForm.vue";
+import BaseFormTitle from "@/components/base/BaseFormTitle.vue";
+import BaseFormLabel from "@/components/base/BaseFormLabel.vue";
 const orderStore = useOrderStore();
 </script>
 

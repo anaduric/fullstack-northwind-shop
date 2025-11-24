@@ -1,5 +1,5 @@
 <script setup>
-import { useCartStore } from '@/stores/cart'
+import { useCartStore } from '@/stores/cart.js'
 import { useAdminStore } from "@/stores/admin.js";
 import { useRouter } from 'vue-router';
 

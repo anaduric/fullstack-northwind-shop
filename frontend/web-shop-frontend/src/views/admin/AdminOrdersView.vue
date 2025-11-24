@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import {useAdminStore} from "@/stores/admin";
 import {ref, onMounted} from "vue";
-import BaseHeaderTitle from "@/components/BaseHeaderTitle.vue";
-import BaseHeader from "@/components/BaseHeader.vue";
-import BaseHeaderText from "@/components/BaseHeaderText.vue";
-import BaseTableContainer from "@/components/BaseTableContainer.vue";
-import BaseTable from "@/components/BaseTable.vue";
-import BaseTableHead from "@/components/BaseTableHead.vue";
-import BaseTableData from "@/components/BaseTableData.vue";
+import BaseHeaderTitle from "@/components/base/BaseHeaderTitle.vue";
+import BaseHeader from "@/components/base/BaseHeader.vue";
+import BaseHeaderText from "@/components/base/BaseHeaderText.vue";
+import BaseTableContainer from "@/components/base/BaseTableContainer.vue";
+import BaseTable from "@/components/base/BaseTable.vue";
+import BaseTableHead from "@/components/base/BaseTableHead.vue";
+import BaseTableData from "@/components/base/BaseTableData.vue";
 
 const adminStore = useAdminStore();
 const sortOrder = ref("asc");
 
-onMounted(adminStore.loadOrdersForAdmin)
+onMounted(adminStore.loadOrders)
 
 function getSortedOrders() {
   if (!adminStore.orders) return [];
@@ -63,7 +63,6 @@ function getSortedOrders() {
     </BaseTable>
   </BaseTableContainer>
 </template>
-
 
 <style scoped>
 .filter {

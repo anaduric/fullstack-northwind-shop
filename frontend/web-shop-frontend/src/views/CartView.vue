@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { useCartStore } from '@/stores/cart';
-import BaseButton from "@/components/BaseButton.vue";
+import BaseButton from "@/components/base/BaseButton.vue";
 import {useRouter} from "vue-router";
-import BaseHeaderTitle from "@/components/BaseHeaderTitle.vue";
+import BaseHeaderTitle from "@/components/base/BaseHeaderTitle.vue";
+import BaseTable from "@/components/base/BaseTable.vue";
+import BaseTableHead from "@/components/base/BaseTableHead.vue";
 
 const cartStore = useCartStore();
 const router = useRouter();
@@ -20,14 +22,14 @@ function updateQuantity(id: number, quantity: number) {
 <template>
   <div class="cart-container">
     <BaseHeaderTitle>Your Cart</BaseHeaderTitle>
-    <table v-if="cartStore.items.length > 0">
+    <BaseTable v-if="cartStore.items.length > 0">
       <thead>
       <tr>
-        <th>Product</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Total</th>
-        <th>Action</th>
+        <BaseTableHead>Product</BaseTableHead>
+        <BaseTableHead>Price</BaseTableHead>
+        <BaseTableHead>Quantity</BaseTableHead>
+        <BaseTableHead>Total</BaseTableHead>
+        <BaseTableHead>Action</BaseTableHead>
       </tr>
       </thead>
       <tbody>
@@ -43,7 +45,7 @@ function updateQuantity(id: number, quantity: number) {
         </td>
       </tr>
       </tbody>
-    </table>
+    </BaseTable>
     <p v-else>Your cart is empty!</p>
     <p class="total" v-if="cartStore.items.length > 0">
       Total Price: ${{ cartStore.getTotalPrice().toFixed(2) }}
@@ -64,22 +66,10 @@ function updateQuantity(id: number, quantity: number) {
   box-shadow: 0 2px 8px rgba(52, 79, 31, 0.15);
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
-}
-
-th, td {
-  padding: 0.8rem;
+td {
+  padding: 1rem;
   border-bottom: 1px solid #E0D9C5;
   text-align: left;
-}
-
-th {
-  background-color: #F4991A;
-  color: #F9F5F0;
-  font-weight: 600;
 }
 
 input[type="number"] {

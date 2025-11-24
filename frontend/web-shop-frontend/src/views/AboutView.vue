@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import {onMounted} from 'vue';
 import {useEmployeesStore} from '@/stores/employees';
-import BaseText from "@/components/BaseText.vue";
-import BaseTitle from "@/components/BaseTitle.vue";
+import BaseText from "@/components/base/BaseText.vue";
+import BaseTitle from "@/components/base/BaseTitle.vue";
 
 const employeesStore = useEmployeesStore();
 

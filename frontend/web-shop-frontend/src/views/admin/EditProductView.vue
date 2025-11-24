@@ -3,11 +3,11 @@ import {useProductsStore} from '@/stores/products'
 import {useAdminStore} from '@/stores/admin'
 import {onMounted, ref} from "vue";
 import {useRoute, useRouter} from "vue-router";
-import BaseFormTitle from "@/components/BaseFormTitle.vue";
-import BaseFormContainer from "@/components/BaseFormContainer.vue";
-import BaseForm from "@/components/BaseForm.vue";
-import BaseFormLabel from "@/components/BaseFormLabel.vue";
-import BaseButton from "@/components/BaseButton.vue";
+import BaseFormTitle from "@/components/base/BaseFormTitle.vue";
+import BaseFormContainer from "@/components/base/BaseFormContainer.vue";
+import BaseForm from "@/components/base/BaseForm.vue";
+import BaseFormLabel from "@/components/base/BaseFormLabel.vue";
+import BaseButton from "@/components/base/BaseButton.vue";
 
 const route = useRoute();
 const router = useRouter();

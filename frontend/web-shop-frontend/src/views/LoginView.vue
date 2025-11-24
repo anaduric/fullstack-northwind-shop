@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import BaseFormContainer from "@/components/BaseFormContainer.vue";
-import BaseHeaderTitle from "@/components/BaseHeaderTitle.vue";
-import BaseForm from "@/components/BaseForm.vue";
-import BaseFormLabel from "@/components/BaseFormLabel.vue";
-import BaseButton from "@/components/BaseButton.vue";
+import BaseFormContainer from "@/components/base/BaseFormContainer.vue";
+import BaseHeaderTitle from "@/components/base/BaseHeaderTitle.vue";
+import BaseForm from "@/components/base/BaseForm.vue";
+import BaseFormLabel from "@/components/base/BaseFormLabel.vue";
+import BaseButton from "@/components/base/BaseButton.vue";
 import {ref} from "vue";
 import {useRouter} from "vue-router";
 import {useAdminStore} from "@/stores/admin";
-import BaseTitle from "@/components/BaseTitle.vue";
-import BaseText from "@/components/BaseText.vue";
+import BaseTitle from "@/components/base/BaseTitle.vue";
+import BaseText from "@/components/base/BaseText.vue";
 
 const showPassword = ref(false);
 const adminStore = useAdminStore();

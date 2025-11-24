@@ -1,9 +1,9 @@
 <script setup>
-import BaseForm from "@/components/BaseForm.vue";
-import BaseFormLabel from "@/components/BaseFormLabel.vue";
-import BaseButton from "@/components/BaseButton.vue";
-import BaseHeaderTitle from "@/components/BaseHeaderTitle.vue";
-import BaseFormContainer from "@/components/BaseFormContainer.vue";
+import BaseForm from "@/components/base/BaseForm.vue";
+import BaseFormLabel from "@/components/base/BaseFormLabel.vue";
+import BaseButton from "@/components/base/BaseButton.vue";
+import BaseHeaderTitle from "@/components/base/BaseHeaderTitle.vue";
+import BaseFormContainer from "@/components/base/BaseFormContainer.vue";
 import {ref} from "vue";
 import {useRouter} from "vue-router";
 import {useAdminStore} from "@/stores/admin.js";
