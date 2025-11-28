@@ -173,19 +173,15 @@ onMounted(async () => {
   .hero {
     height: 40vh;
   }
-
   .team-grid {
     grid-template-columns: 1fr;
   }
-
   .banner-full img {
     height: 250px;
   }
-
   .team h2 {
     font-size: 2rem;
   }
-
   .team-intro {
     font-size: 0.95rem;
   }
@@ -199,23 +195,18 @@ onMounted(async () => {
   .team h2 {
     font-size: 1.5rem;
   }
-
   .team-intro {
     font-size: 0.9rem;
   }
-
   .team-member h3 {
     font-size: 1rem;
   }
-
   .job-title {
     font-size: 0.9rem;
   }
-
   .email_and_phone {
     font-size: 0.8rem;
   }
-
   .banner-full img {
     height: 200px;
   }

@@ -99,7 +99,6 @@ const goToAboutPage = () => {
   .overlay-text {
     font-size: 0.85rem;
   }
-
   .overlay-button {
     padding: 0.4rem 0.8rem;
     font-size: 0.85rem;

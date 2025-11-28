@@ -166,16 +166,13 @@ onMounted(async () => {
     padding: 1rem;
     gap: 1rem;
   }
-
   .product-title {
     font-size: 1.5rem;
   }
-
   .product-info p {
     font-size: 0.9rem;
     margin: 0.4rem 0;
   }
-
   .average-rating, .submit-rating {
     flex-wrap: wrap;
     justify-content: center;
@@ -183,22 +180,18 @@ onMounted(async () => {
     gap: 0.3rem;
     padding: 0.4rem 0.8rem;
   }
-
   .stars {
     gap: 0.05rem;
   }
-
   .star {
     font-size: 1.3rem;
   }
-
   .submit-rating BaseButton {
     margin-left: 0;
     margin-top: 0.3rem;
     padding: 0.25rem 0.6rem;
     font-size: 0.85rem;
   }
-
   .rating-number {
     font-size: 0.9rem;
   }
@@ -209,29 +202,23 @@ onMounted(async () => {
     padding: 0.8rem;
     gap: 0.8rem;
   }
-
   .product-title {
     font-size: 1.3rem;
   }
-
   .product-info p {
     font-size: 0.85rem;
   }
-
   .average-rating, .submit-rating {
     font-size: 0.9rem;
     padding: 0.3rem 0.6rem;
   }
-
   .star {
     font-size: 1.1rem;
   }
-
   .submit-rating BaseButton {
     padding: 0.2rem 0.5rem;
     font-size: 0.8rem;
   }
-
   .rating-number {
     font-size: 0.85rem;
   }

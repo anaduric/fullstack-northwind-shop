@@ -115,20 +115,16 @@ BaseButton {
   .overlay-title {
     font-size: 1.8rem;
   }
-
   .overlay-text {
     font-size: 0.85rem;
   }
-
   input {
     padding: 0.5rem;
     font-size: 0.85rem;
   }
-
   .base-header-title {
     font-size: 1.3rem;
   }
-
   BaseButton {
     padding: 0.35rem 0.7rem;
     font-size: 0.8rem;
@@ -139,20 +135,16 @@ BaseButton {
   .overlay-title {
     font-size: 1.5rem;
   }
-
   .overlay-text {
     font-size: 0.8rem;
   }
-
   input {
     padding: 0.4rem;
     font-size: 0.8rem;
   }
-
   .base-header-title {
     font-size: 1.2rem;
   }
-
   BaseButton {
     padding: 0.3rem 0.6rem;
     font-size: 0.75rem;

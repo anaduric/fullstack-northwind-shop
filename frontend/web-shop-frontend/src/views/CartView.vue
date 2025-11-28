@@ -97,26 +97,21 @@ input[type="number"] {
     padding: 1rem;
     margin: 1rem;
   }
-
   td, th {
     padding: 0.45rem 0.3rem;
     font-size: 0.8rem;
   }
-
   input[type="number"] {
     width: 40px;
     padding: 0.15rem;
   }
-
   .total {
     font-size: 0.9rem;
     text-align: center;
   }
-
   .checkout {
     justify-content: center;
   }
-
   table {
     width: 100%;
     min-width: unset;
@@ -128,12 +123,10 @@ input[type="number"] {
     font-size: 0.75rem;
     padding: 0.3rem 0.2rem;
   }
-
   input[type="number"] {
     width: 35px;
     padding: 0.1rem;
   }
-
   .total {
     font-size: 0.85rem;
   }
