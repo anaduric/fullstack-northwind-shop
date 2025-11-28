@@ -69,6 +69,13 @@ function addProductToCart(product) {
   box-shadow: 0 2px 8px rgba(52, 79, 31, 0.15);
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.products-table table {
+  min-width: 600px;
 }
 
 .icon-btn-cell {
@@ -93,5 +100,53 @@ function addProductToCart(product) {
   font-size: 1.2rem;
   color: #344F1F;
   font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+  .products-table {
+    padding: 0.5rem;
+    overflow-x: hidden;
+  }
+
+  .products-table table {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .products-table th,
+  .products-table td {
+    padding: 0.3rem 0.4rem;
+    font-size: 0.85rem;
+  }
+
+  .icon-btn {
+    width: 18px;
+    height: 18px;
+  }
+
+  td:nth-child(3) {
+    max-width: 80px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-table th,
+  .products-table td {
+    font-size: 0.8rem;
+    padding: 0.25rem;
+  }
+
+  .icon-btn {
+    width: 16px;
+    height: 16px;
+  }
+
+  td:nth-child(3) {
+    max-width: 70px;
+  }
 }
 </style>

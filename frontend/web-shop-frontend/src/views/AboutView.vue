@@ -20,10 +20,7 @@ onMounted(async () => {
     <div class="hero-content">
       <BaseTitle>Northwind Traders</BaseTitle>
       <BaseText>
-        Connecting the world through quality and trust.<br>
-        Our mission is to provide top-notch products from reliable suppliers.<br>
-        We value integrity, partnership, and customer satisfaction above all.<br>
-        Join us on a journey of excellence across global markets.
+        Connecting the world through quality and trust.
       </BaseText>
     </div>
   </section>

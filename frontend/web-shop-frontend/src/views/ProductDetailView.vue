@@ -82,11 +82,9 @@ onMounted(async () => {
   max-width: 600px;
   margin: 2rem auto;
   padding: 2rem;
-  font-family: 'Arial', sans-serif;
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  flex-wrap: wrap;
   background-color: #F2EAD3;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(52,79,31,0.15);
@@ -160,5 +158,82 @@ onMounted(async () => {
   padding: 2rem;
   font-size: 1.2rem;
   color: #344F1F;
+}
+
+@media (max-width: 768px) {
+  .product-detail-container {
+    margin: 1rem;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .product-title {
+    font-size: 1.5rem;
+  }
+
+  .product-info p {
+    font-size: 0.9rem;
+    margin: 0.4rem 0;
+  }
+
+  .average-rating, .submit-rating {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 1rem;
+    gap: 0.3rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .stars {
+    gap: 0.05rem;
+  }
+
+  .star {
+    font-size: 1.3rem;
+  }
+
+  .submit-rating BaseButton {
+    margin-left: 0;
+    margin-top: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .rating-number {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-detail-container {
+    padding: 0.8rem;
+    gap: 0.8rem;
+  }
+
+  .product-title {
+    font-size: 1.3rem;
+  }
+
+  .product-info p {
+    font-size: 0.85rem;
+  }
+
+  .average-rating, .submit-rating {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .star {
+    font-size: 1.1rem;
+  }
+
+  .submit-rating BaseButton {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .rating-number {
+    font-size: 0.85rem;
+  }
 }
 </style>

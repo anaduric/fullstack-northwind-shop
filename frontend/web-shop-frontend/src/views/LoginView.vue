@@ -44,10 +44,6 @@ const handleLogin = () => {
       <input v-model="username" type="text" id="username"/>
       <BaseFormLabel for="password">Password:</BaseFormLabel>
         <input v-model="password" :type="showPassword ? 'text' : 'password'" id="password"/>
-      <div class="show-password">
-        <input type="checkbox" v-model="showPassword" />
-        <p>show password</p>
-      </div>
       <BaseButton type="submit">Login</BaseButton>
       <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
     </BaseForm>
@@ -69,36 +65,97 @@ const handleLogin = () => {
 
 .base-header-title {
   text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 input {
-  padding: 0.8rem;
+  padding: 0.6rem;
   border: 1px solid #344F1F;
   border-radius: 6px;
-  font-size: 1rem;
-}
-
-.show-password {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  font-size: 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 p {
   color: #5f7c43;
+  margin: 0;
+  font-size: 0.85rem;
 }
 
 .overlay-title {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
+  font-size: 2rem;
 }
 
 .overlay-text {
   color: #F9F5F0;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
 .error-message {
   color: #e74c3c;
   text-align: center;
   font-weight: 500;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+BaseButton {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .overlay-title {
+    font-size: 1.8rem;
+  }
+
+  .overlay-text {
+    font-size: 0.85rem;
+  }
+
+  input {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .base-header-title {
+    font-size: 1.3rem;
+  }
+
+  BaseButton {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay-title {
+    font-size: 1.5rem;
+  }
+
+  .overlay-text {
+    font-size: 0.8rem;
+  }
+
+  input {
+    padding: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .base-header-title {
+    font-size: 1.2rem;
+  }
+
+  BaseButton {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+  }
 }
 </style>

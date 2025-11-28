@@ -39,5 +39,19 @@
   box-shadow: none;
   transform: none;
 }
+
+@media (max-width: 768px) {
+  .base-btn {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .base-btn {
+    padding: 0.15rem 0.4rem;
+    font-size: 0.7rem;
+  }
+}
 </style>
 

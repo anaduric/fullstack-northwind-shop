@@ -1,6 +1,6 @@
 <script setup>
 import { useRoute } from 'vue-router'
-import BaseNavBar from "@/NavBar.vue";
+import BaseNavBar from "@/components/NavBar.vue";
 
 const route = useRoute();
 </script>

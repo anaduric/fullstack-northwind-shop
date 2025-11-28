@@ -15,4 +15,18 @@ th {
   color: #F9F5F0;
   padding: 0.6rem;
 }
+
+@media (max-width: 768px) {
+  th {
+    padding: 0.2rem;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  th {
+    padding: 0.2rem;
+    font-size: 0.6rem;
+  }
+}
 </style>

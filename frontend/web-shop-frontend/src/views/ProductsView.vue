@@ -59,7 +59,41 @@ onUnmounted(() => {
   gap: 2rem;
   padding: 2rem;
   background-color: #F9F5F0;
-  align-items: stretch;
+  align-items: flex-start;
   flex-wrap: wrap;
+}
+
+.shop-container > *:first-child {
+  flex: 0 0 320px;
+  max-width: 360px;
+}
+
+.shop-container > *:last-child {
+  flex: 1;
+  min-width: 300px;
+}
+
+@media (max-width: 768px) {
+  .shop-container {
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .shop-container > * {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-container {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .shop-container > * {
+    width: 100%;
+  }
 }
 </style>

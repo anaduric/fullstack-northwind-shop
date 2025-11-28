@@ -26,7 +26,6 @@ function updateQuantity(id: number, quantity: number) {
       <thead>
       <tr>
         <BaseTableHead>Product</BaseTableHead>
-        <BaseTableHead>Price</BaseTableHead>
         <BaseTableHead>Quantity</BaseTableHead>
         <BaseTableHead>Total</BaseTableHead>
         <BaseTableHead>Action</BaseTableHead>
@@ -35,7 +34,6 @@ function updateQuantity(id: number, quantity: number) {
       <tbody>
       <tr v-for="item in cartStore.items" :key="item.id">
         <td>{{ item.product_name }}</td>
-        <td>${{ Number(item.list_price).toFixed(2) }}</td>
         <td>
           <input type="number" v-model.number="item.quantity" @change="updateQuantity(item.id, item.quantity)" min="1"/>
         </td>
@@ -60,23 +58,23 @@ function updateQuantity(id: number, quantity: number) {
 .cart-container {
   max-width: 900px;
   margin: 2rem auto;
-  padding: 2rem;
+  padding: 1.5rem;
   background-color: #F2EAD3;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(52, 79, 31, 0.15);
 }
 
-td {
-  padding: 1rem;
-  border-bottom: 1px solid #E0D9C5;
+td, th {
+  padding: 0.6rem 0.5rem;
   text-align: left;
+  font-size: 0.9rem;
 }
 
 input[type="number"] {
-  width: 60px;
-  padding: 0.3rem;
+  width: 45px;
+  padding: 0.2rem;
   border: 1px solid #344F1F;
-  border-radius: 6px;
+  border-radius: 5px;
   text-align: center;
 }
 
@@ -85,11 +83,59 @@ input[type="number"] {
   text-align: right;
   color: #344F1F;
   margin-top: 1rem;
+  font-size: 0.95rem;
 }
 
 .checkout {
   display: flex;
   justify-content: flex-end;
   margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .cart-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  td, th {
+    padding: 0.45rem 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  input[type="number"] {
+    width: 40px;
+    padding: 0.15rem;
+  }
+
+  .total {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .checkout {
+    justify-content: center;
+  }
+
+  table {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  td, th {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.2rem;
+  }
+
+  input[type="number"] {
+    width: 35px;
+    padding: 0.1rem;
+  }
+
+  .total {
+    font-size: 0.85rem;
+  }
 }
 </style>
