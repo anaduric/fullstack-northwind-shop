@@ -53,6 +53,10 @@ function handleLogout() {
       <img src="https://img.icons8.com/?size=100&id=24336&format=png&color=ffffff" alt="Logout"/>
       <span>Logout</span>
     </div>
+    <RouterLink to="/register" class="nav-item">
+      <img src="https://img.icons8.com/?size=100&id=3&format=png&color=ffffff" alt="Register" />
+      <span>Register</span>
+    </RouterLink>
   </BaseNavBar>
 </template>
 

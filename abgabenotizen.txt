@@ -1,12 +1,27 @@
-                                                                    USE northwind;
+                                                    USE northwind;
 
-                                                                    CREATE TABLE ratings (
-                                                                      id INT AUTO_INCREMENT PRIMARY KEY,
-                                                                      product_id INT NOT NULL,
-                                                                      rating TINYINT NOT NULL,
-                                                                      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                                                                      FOREIGN KEY (product_id) REFERENCES products(id)
-                                                                    );
+                                                    CREATE TABLE ratings (
+                                                      id INT AUTO_INCREMENT PRIMARY KEY,
+                                                      product_id INT NOT NULL,
+                                                      rating TINYINT NOT NULL,
+                                                      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                                      FOREIGN KEY (product_id) REFERENCES products(id)
+                                                    );
+
+                                                    CREATE TABLE users (
+                                                        id INT AUTO_INCREMENT PRIMARY KEY,
+                                                        username VARCHAR(50) NOT NULL UNIQUE,
+                                                        password_hash VARCHAR(255) NOT NULL,
+                                                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                                                    );
+
+                                                    CREATE TABLE sessions (
+                                                        id INT AUTO_INCREMENT PRIMARY KEY,
+                                                        user_id INT NOT NULL,
+                                                        session_token VARCHAR(255) NOT NULL UNIQUE,
+                                                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                                        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                                                    );
 
 2025-10-27: Grundeinrichtung, Grundstruktur
 

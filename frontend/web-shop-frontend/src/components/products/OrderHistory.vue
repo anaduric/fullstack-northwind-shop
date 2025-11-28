@@ -59,6 +59,13 @@ function formatDate(dateStr) {
   padding: 0.6rem;
   margin-bottom: 0.6rem;
   box-shadow: 0 1px 4px rgba(52, 79, 31, 0.1);
+  list-style: none;
+}
+
+.history-sublist {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
 }
 
 .history-summary {

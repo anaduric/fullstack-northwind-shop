@@ -64,8 +64,8 @@ onUnmounted(() => {
 }
 
 .shop-container > *:first-child {
-  flex: 0 0 320px;
-  max-width: 360px;
+  flex: 0 0 600px;
+  max-width: 600px;
 }
 
 .shop-container > *:last-child {

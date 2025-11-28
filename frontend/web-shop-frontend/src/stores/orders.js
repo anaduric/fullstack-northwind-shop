@@ -13,6 +13,7 @@ export const useOrderStore = defineStore("order", () => {
     const ship_address = ref("");
     const ship_city = ref("");
     const ship_zip_postal_code = ref("");
+    const payment_type = ref("");
 
     const ordersHistory = ref(JSON.parse(sessionStorage.getItem("ordersHistory") || "[]"));
 
@@ -21,8 +22,8 @@ export const useOrderStore = defineStore("order", () => {
     }
 
     async function placeOrder() {
-        if (!ship_name.value || !ship_address.value || !ship_city.value || !ship_zip_postal_code.value) {
-            alert("Please fill all fields!");
+        if (!ship_name.value || !ship_address.value || !ship_city.value || !ship_zip_postal_code.value || !payment_type.value) {
+            alert("Please fill all fields and select a payment method!");
             return;
         }
 
@@ -31,7 +32,8 @@ export const useOrderStore = defineStore("order", () => {
             ship_name: ship_name.value,
             ship_address: ship_address.value,
             ship_city: ship_city.value,
-            ship_zip_postal_code: ship_zip_postal_code.value
+            ship_zip_postal_code: ship_zip_postal_code.value,
+            payment_type: payment_type.value
         };
 
         const res = await fetch("http://localhost:3000/orders", {
@@ -73,6 +75,7 @@ export const useOrderStore = defineStore("order", () => {
         ship_address,
         ship_city,
         ship_zip_postal_code,
+        payment_type,
         ordersHistory,
         placeOrder
     };

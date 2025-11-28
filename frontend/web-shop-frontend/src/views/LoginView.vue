@@ -38,7 +38,7 @@ const handleLogin = () => {
     <em>This area is for administrators only.<br> Please sign in to view orders and manage products.</em>
   </BaseText>
   <BaseFormContainer>
-    <BaseHeaderTitle class="base-header-title">Login</BaseHeaderTitle>
+    <BaseHeaderTitle class="base-header-title">Sign In</BaseHeaderTitle>
     <BaseForm @submit.prevent="handleLogin">
       <BaseFormLabel for="username">Username:</BaseFormLabel>
       <input v-model="username" type="text" id="username"/>

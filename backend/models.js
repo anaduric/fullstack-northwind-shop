@@ -113,15 +113,15 @@ export async function deleteOrder(id) {
 }
 
 export async function addOrder(data) {
-    let sqlStatement = "INSERT INTO orders (order_date, ship_name, ship_city, ship_zip_postal_code, ship_address) VALUES (?, ?, ?, ?, ?)";
-    const params = [data.order_date, data.ship_name, data.ship_city, data.ship_zip_postal_code, data.ship_address];
+    let sqlStatement = "INSERT INTO orders (order_date, ship_name, ship_city, ship_zip_postal_code, ship_address, payment_type) VALUES (?, ?, ?, ?, ?, ?)";
+    const params = [data.order_date, data.ship_name, data.ship_city, data.ship_zip_postal_code, data.ship_address, data.payment_type];
     const [result] = await dbConn.query(sqlStatement, params);
     return result;
 }
 
 export async function updateOrder(id, data) {
-    let sqlStatement = "UPDATE orders SET order_date = ?, ship_name = ?, ship_city = ?, ship_zip_postal_code = ?, ship_address = ? WHERE id = ?";
-    const params = [data.order_date, data.ship_name, data.ship_city, data.ship_zip_postal_code, data.ship_address, id];
+    let sqlStatement = "UPDATE orders SET order_date = ?, ship_name = ?, ship_city = ?, ship_zip_postal_code = ?, ship_address = ?, payment_type = ? WHERE id = ?";
+    const params = [data.order_date, data.ship_name, data.ship_city, data.ship_zip_postal_code, data.ship_address, data.payment_type, id];
     await dbConn.query(sqlStatement, params);
 }
 
@@ -155,4 +155,38 @@ export async function getAverageRating(productId){
     const params = [productId];
     const [rows] = await dbConn.query(sql, params);
     return rows[0] || { avgRating: 0, count: 0 };
+}
+
+export async function getUserByUsername(username) {
+    const sql = "SELECT * FROM users WHERE username = ?";
+    const params = [username];
+    const [rows] = await dbConn.query(sql, params);
+    return rows[0];
+}
+
+export async function createUser(username, passwordHash) {
+    const sql = "INSERT INTO users (username, password_hash) VALUES (?, ?)";
+    const params = [username, passwordHash];
+    const [result] = await dbConn.query(sql, params);
+    return result;
+}
+
+export async function createSession(userId, token) {
+    const sql = "INSERT INTO sessions (user_id, session_token) VALUES (?, ?)";
+    const params = [userId, token];
+    const [result] = await dbConn.query(sql, params);
+    return result;
+}
+
+export async function getSessionByToken(token) {
+    const sql = "SELECT * FROM sessions WHERE session_token = ?";
+    const params = [token];
+    const [rows] = await dbConn.query(sql, params);
+    return rows[0];
+}
+
+export async function deleteSession(token) {
+    const sql = "DELETE FROM sessions WHERE session_token = ?";
+    const params = [token];
+    await dbConn.query(sql, params);
 }

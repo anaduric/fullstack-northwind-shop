@@ -12,6 +12,7 @@ import AdminProductsView from "@/views/admin/AdminProductsView.vue";
 import EditProductView from "@/views/admin/EditProductView.vue";
 import AddProductView from "@/views/admin/AddProductView.vue";
 import ProductDetailView from "@/views/ProductDetailView.vue";
+import RegisterView from "@/views/RegisterView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -21,6 +22,7 @@ const router = createRouter({
     {path: "/product-detail/:id", component: ProductDetailView},
     {path:"/about", component: AboutView},
     {path:"/login", component: LoginView},
+    {path:"/register", component:RegisterView},
     {path: "/cart", component: CartView },
     {path: "/checkout", component: CheckoutView},
     {path: "/admin", component: AdminView, meta: {requiresAuth: true }},
