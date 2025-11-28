@@ -73,6 +73,18 @@ onUnmounted(() => {
   min-width: 300px;
 }
 
+@media (max-width: 1363px) {
+  .shop-container {
+    flex-direction: column;
+  }
+  .shop-container > *:first-child,
+  .shop-container > *:last-child {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
 @media (max-width: 768px) {
   .shop-container {
     flex-direction: column;
