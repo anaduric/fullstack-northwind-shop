@@ -29,7 +29,7 @@ function toggleMenu() {
   display: none;
 }
 
-@media (max-width: 938px) {
+@media (max-width: 940px) {
   .hamburger {
     display: block;
     margin-left: auto;

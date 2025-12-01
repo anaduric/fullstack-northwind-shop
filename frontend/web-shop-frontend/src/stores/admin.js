@@ -1,28 +1,42 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
-import { fetchOrders } from "@/api/northwind-api.js";
+import {fetchOrders, loginUser, logoutUser} from "@/api/northwind-api.js";
 import { useProductsStore } from "@/stores/products.js";
 
 export const useAdminStore = defineStore("admin", () => {
     const orders = ref([]);
     const products = ref([]);
     const status = ref("idle");
-    const isLoggedIn = ref(localStorage.getItem("isLoggedIn") === "true");
+    const token = ref(localStorage.getItem("token") || "");
+    const username = ref(localStorage.getItem("username") || "");
+    const isLoggedIn = ref(!!token.value);
 
     const productsStore = useProductsStore();
 
-    function login(username, password) {
-        if(username === "root" && password === "DeinSicheresPasswort") {
+    async function login(user, pass) {
+        const response = await loginUser(user, pass);
+        if (response && response.token) {
+            token.value = response.token;
+            username.value = response.username;
             isLoggedIn.value = true;
-            localStorage.setItem("isLoggedIn", "true");
+
+            localStorage.setItem("token", token.value);
+            localStorage.setItem("username", username.value);
+
             return true;
-        }
-        return false;
+        } else return false;
+
     }
 
-    function logout() {
+    async function logout() {
+        if (token.value) {
+            const response = await logoutUser(token.value);
+        }
+        token.value = "";
+        username.value = "";
         isLoggedIn.value = false;
-        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("token");
+        localStorage.removeItem("username");
     }
 
     async function loadOrders() {
@@ -81,6 +95,8 @@ export const useAdminStore = defineStore("admin", () => {
         orders,
         products,
         status,
+        token,
+        username,
         isLoggedIn,
         login,
         logout,

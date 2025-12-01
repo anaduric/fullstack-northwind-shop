@@ -52,11 +52,11 @@ function addProductToCart(product) {
         </tr>
         </tbody>
       </BaseTable>
-      <ProductsPagination />
     </template>
     <p v-else class="no-products-message">
       No products found matching your search.
     </p>
+    <ProductsPagination />
   </div>
 </template>
 

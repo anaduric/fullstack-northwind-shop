@@ -2,7 +2,7 @@
 import BaseTitle from "@/components/base/BaseTitle.vue";
 import BaseButton from "@/components/base/BaseButton.vue";
 import BaseText from "@/components/base/BaseText.vue";
-import {useRouter} from "vue-router";
+import { useRouter } from "vue-router";
 
 const router = useRouter();
 </script>
@@ -10,20 +10,22 @@ const router = useRouter();
 <template>
   <div class="image-container">
     <div class="image-wrapper">
-      <img src="@/assets/img/admin/orders.jpg" alt="Orders" class="left"/>
+      <img src="@/assets/img/admin/orders.jpg" alt="Orders" class="top"/>
       <div class="overlay">
         <BaseTitle>Orders</BaseTitle>
-        <BaseText>See all your orders<br>
+        <BaseText>
+          See all your orders<br>
           Track, manage, and fulfill with ease
         </BaseText>
         <BaseButton @click="router.push('/admin/orders')">See Orders</BaseButton>
       </div>
     </div>
-    <div class="image-wrapper right">
-      <img src="@/assets/img/admin/products.jpg" alt="Products" class="right"/>
+    <div class="image-wrapper">
+      <img src="@/assets/img/admin/products.jpg" alt="Products" class="bottom"/>
       <div class="overlay">
         <BaseTitle>Products</BaseTitle>
-        <BaseText>Manage your products<br>
+        <BaseText>
+          Manage your products<br>
           Update and organize your catalog
         </BaseText>
         <BaseButton @click="router.push('/admin/products')">See Products</BaseButton>
@@ -35,21 +37,23 @@ const router = useRouter();
 <style scoped>
 .image-container {
   display: flex;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100vh - 80px);
 }
 
 .image-wrapper {
   position: relative;
   flex: 1;
+  width: 100%;
+  overflow: hidden;
 }
 
 .image-wrapper img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) brightness(0.5);
+  filter: grayscale(100%) brightness(0.8);
   transition: all 0.6s ease;
   transform: scale(1);
 }
@@ -70,11 +74,7 @@ const router = useRouter();
   text-align: center;
 }
 
-.left {
-  object-position: 50% 10%;
-}
-
-.right {
-  object-position: 50% 30%;
+.top, .bottom {
+  object-position: center;
 }
 </style>

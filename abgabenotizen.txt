@@ -106,3 +106,10 @@ infinite scroll:
 
 ProductsTable in wiederverwendbare Komponenten aufgeteilt (Order History, Mini Cart, Pagination).
 Admin-Store greift auf ProductsStore zu, lädt Produkte unabhängig von Filter/Sort der Kunden-Ansicht.
+
+2025-12-01:
+
+realistische API-Authentifizierung
+    - bcrypt: für Passwort-Hashing
+    - crypto (zufällige Werte erzeugen)
+

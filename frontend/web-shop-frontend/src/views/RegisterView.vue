@@ -8,11 +8,23 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 import BaseTitle from "@/components/base/BaseTitle.vue";
 import BaseText from "@/components/base/BaseText.vue";
+import { registerUser } from "@/api/northwind-api.js";
 
 const showPassword = ref(false);
 const username = ref("");
 const password = ref("");
+const errorMessage = ref("");
 const router = useRouter();
+
+const handleRegister = async () => {
+  const response = await registerUser(username.value, password.value);
+
+  if (response && response.message === "registered") {
+    await router.push("/login");
+  } else {
+    errorMessage.value = response?.error || "Registration failed.";
+  }
+};
 </script>
 
 <template>
@@ -26,7 +38,7 @@ const router = useRouter();
   </BaseText>
   <BaseFormContainer>
     <BaseHeaderTitle class="base-header-title">Sign Up</BaseHeaderTitle>
-    <BaseForm>
+    <BaseForm @submit.prevent="handleRegister">
       <BaseFormLabel for="username">Username:</BaseFormLabel>
       <input v-model="username" type="text" id="username" />
       <BaseFormLabel for="password">Password:</BaseFormLabel>

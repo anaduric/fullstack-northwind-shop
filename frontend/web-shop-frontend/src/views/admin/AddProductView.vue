@@ -24,12 +24,10 @@ async function handleSubmit(e) {
     category: category.value
   }
 
-  const headers = { "Content-Type": "application/json" };
-
-  if (adminStore.isLoggedIn) {
-    const credentials = btoa("root:DeinSicheresPasswort");
-    headers["Authorization"] = `Basic ${credentials}`;
-  }
+  const headers = {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${adminStore.token}`
+  };
 
   await fetch(`http://localhost:3000/products/`, {
     method: "POST",
@@ -96,5 +94,45 @@ select {
 
 select:hover {
   border-color: #F4991A;
+}
+
+@media (max-width: 768px) {
+  input,
+  select {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.8rem;
+  }
+
+  BaseFormContainer {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  input,
+  select {
+    width: 90%;
+    font-size: 1.05rem;
+  }
+
+  BaseFormContainer {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  BaseFormContainer {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  input,
+  select {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 1rem;
+  }
 }
 </style>

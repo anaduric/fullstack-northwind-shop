@@ -109,7 +109,7 @@ function handleLogout() {
   justify-content: center;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 940px) {
   .nav-item {
     display: none;
     width: 100%;

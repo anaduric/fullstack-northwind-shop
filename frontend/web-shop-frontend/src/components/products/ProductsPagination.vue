@@ -6,7 +6,7 @@ const productsStore = useProductsStore();
 </script>
 
 <template>
-  <div v-if="productsStore.getTotalPages() > 1" class="pagination">
+  <div class="pagination">
     <BaseButton @click="productsStore.prevPage" :disabled="productsStore.offset === 0">
       Previous
     </BaseButton>

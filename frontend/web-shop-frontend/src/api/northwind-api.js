@@ -44,3 +44,46 @@ export async function addRating(productId, rating) {
     });
     return await res.json();
 }
+
+const API_URL = "http://localhost:3000/auth";
+
+export async function loginUser(username, password) {
+    const res = await fetch(`${API_URL}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+    });
+
+    if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || "Login failed");
+    }
+
+    return await res.json();
+}
+
+export async function logoutUser(token) {
+    const res = await fetch(`${API_URL}/logout`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        }
+    });
+    return await res.json();
+}
+
+export async function registerUser(username, password) {
+    const res = await fetch(`${API_URL}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+    });
+
+    if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || "Registration failed");
+    }
+
+    return await res.json();
+}

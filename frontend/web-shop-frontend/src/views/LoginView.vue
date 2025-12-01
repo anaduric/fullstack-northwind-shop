@@ -17,11 +17,11 @@ const password = ref("");
 const errorMessage = ref("");
 const router = useRouter();
 
-const handleLogin = () => {
-  const success = adminStore.login(username.value, password.value);
+const handleLogin = async () => {
+  const success = await adminStore.login(username.value, password.value);
   if(success){
     errorMessage.value = "";
-    router.push("/admin");
+    await router.push("/admin");
   } else {
     errorMessage.value = "Invalid username or password. Please try again.";
   }
