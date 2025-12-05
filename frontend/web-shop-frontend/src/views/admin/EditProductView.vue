@@ -17,7 +17,7 @@ const adminStore = useAdminStore();
 const productName = ref("");
 const productPrice = ref(0);
 const productCategory = ref("");
-const id = typeof route.params.id === "string" ? parseInt(route.params.id) : route.params.id;
+const id = Number(route.params.id);
 
 onMounted(async () => {
   await productStore.loadProducts();
@@ -34,12 +34,10 @@ onMounted(async () => {
 async function handleSubmit(event) {
   event.preventDefault();
 
-  const headers = { "Content-Type": "application/json" };
-
-  if (adminStore.isLoggedIn) {
-    const credentials = btoa("root:DeinSicheresPasswort");
-    headers["Authorization"] = `Basic ${credentials}`;
-  }
+  const headers = {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${adminStore.token}`
+  };
 
   await fetch(`http://localhost:3000/products/${id}`, {
     method: "PUT",

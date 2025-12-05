@@ -10,22 +10,22 @@ const orderStore = useOrderStore();
 
 const paymentOptions = [
   {
-    value: "paypal",
+    value: "PayPal",
     label: "PayPal",
     icon: "https://img.icons8.com/?size=100&id=24579&format=png&color=000000",
   },
   {
-    value: "card",
+    value: "Card",
     label: "Card",
     icon: "https://img.icons8.com/?size=100&id=kuzF9jfzqSmJ&format=png&color=000000",
   },
   {
-    value: "invoice",
+    value: "Invoice",
     label: "Invoice",
     icon: "https://img.icons8.com/?size=100&id=4256&format=png&color=000000",
   },
   {
-    value: "cash",
+    value: "Cash",
     label: "Cash",
     icon: "https://img.icons8.com/?size=100&id=wfyAcoQ8ExOv&format=png&color=000000",
   },

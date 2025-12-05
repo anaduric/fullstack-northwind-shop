@@ -30,7 +30,7 @@ export const useAdminStore = defineStore("admin", () => {
 
     async function logout() {
         if (token.value) {
-            const response = await logoutUser(token.value);
+            await logoutUser(token.value);
         }
         token.value = "";
         username.value = "";

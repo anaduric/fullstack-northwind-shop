@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import {useCartStore} from '@/stores/cart';
 import BaseButton from "@/components/base/BaseButton.vue";
 import {useRouter} from "vue-router";
@@ -7,11 +7,11 @@ import BaseHeaderTitle from "@/components/base/BaseHeaderTitle.vue";
 const cartStore = useCartStore();
 const router = useRouter();
 
-function removeFromCart(id: number) {
+function removeFromCart(id) {
   cartStore.removeFromCart(id);
 }
 
-function updateQuantity(id: number, quantity: number) {
+function updateQuantity(id, quantity) {
   if (quantity < 1) quantity = 1;
   cartStore.updateQuantity(id, quantity);
 }

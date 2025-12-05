@@ -39,7 +39,7 @@ const router = useRouter();
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: calc(100vh - 80px);
+  height: calc(100vh - 70px);
 }
 
 .image-wrapper {

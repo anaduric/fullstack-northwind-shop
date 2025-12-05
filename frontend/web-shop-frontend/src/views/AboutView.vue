@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import {onMounted} from 'vue';
 import {useEmployeesStore} from '@/stores/employees';
 import BaseText from "@/components/base/BaseText.vue";

@@ -43,7 +43,7 @@ router.post("/login", async (req, res) => {
         return res.status(401).json({ error: "Invalid username or password" });
     }
 
-    const token = crypto.randomBytes(48).toString("hex");
+    const token = crypto.randomBytes(48).toString();
     await createSession(user.id, token);
 
     res.json({
