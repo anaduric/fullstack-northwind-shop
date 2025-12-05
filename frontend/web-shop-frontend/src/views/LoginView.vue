@@ -19,8 +19,7 @@ const router = useRouter();
 
 const handleLogin = async () => {
   const success = await adminStore.login(username.value, password.value);
-  if(success){
-    errorMessage.value = "";
+  if (success) {
     await router.push("/admin");
   } else {
     errorMessage.value = "Invalid username or password. Please try again.";
@@ -30,7 +29,7 @@ const handleLogin = async () => {
 
 <template>
   <video autoplay muted loop playsinline class="background-video">
-    <source src="../assets/video/login-video.mp4" type="video/mp4" />
+    <source src="../assets/video/login-video.mp4" type="video/mp4"/>
     Your browser does not support the video tag.
   </video>
   <BaseTitle class="overlay-title">Admin</BaseTitle>
@@ -43,7 +42,7 @@ const handleLogin = async () => {
       <BaseFormLabel for="username">Username:</BaseFormLabel>
       <input v-model="username" type="text" id="username"/>
       <BaseFormLabel for="password">Password:</BaseFormLabel>
-        <input v-model="password" :type="showPassword ? 'text' : 'password'" id="password"/>
+      <input v-model="password" :type="showPassword ? 'text' : 'password'" id="password"/>
       <BaseButton type="submit">Login</BaseButton>
       <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
     </BaseForm>
@@ -115,16 +114,20 @@ BaseButton {
   .overlay-title {
     font-size: 1.8rem;
   }
+
   .overlay-text {
     font-size: 0.85rem;
   }
+
   input {
     padding: 0.5rem;
     font-size: 0.85rem;
   }
+
   .base-header-title {
     font-size: 1.3rem;
   }
+
   BaseButton {
     padding: 0.35rem 0.7rem;
     font-size: 0.8rem;
@@ -135,16 +138,20 @@ BaseButton {
   .overlay-title {
     font-size: 1.5rem;
   }
+
   .overlay-text {
     font-size: 0.8rem;
   }
+
   input {
     padding: 0.4rem;
     font-size: 0.8rem;
   }
+
   .base-header-title {
     font-size: 1.2rem;
   }
+
   BaseButton {
     padding: 0.3rem 0.6rem;
     font-size: 0.75rem;

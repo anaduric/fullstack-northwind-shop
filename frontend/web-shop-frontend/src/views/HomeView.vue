@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BaseButton from '@/components/base/BaseButton.vue'
-import { useRouter } from 'vue-router'
+import {useRouter} from 'vue-router'
 import BaseTitle from "@/components/base/BaseTitle.vue";
 import BaseText from "@/components/base/BaseText.vue";
 
@@ -14,7 +14,7 @@ const goToAboutPage = () => {
 <template>
   <div class="home-page">
     <video autoplay muted loop playsinline class="background-video">
-      <source src="../assets/video/background-video.mp4" type="video/mp4" />
+      <source src="../assets/video/background-video.mp4" type="video/mp4"/>
       Your browser does not support the video tag.
     </video>
     <div class="overlay">
@@ -69,12 +69,15 @@ const goToAboutPage = () => {
     max-width: 90%;
     padding: 0.8rem;
   }
+
   .overlay-title {
     font-size: 2rem;
   }
+
   .overlay-text {
     font-size: 0.95rem;
   }
+
   .overlay-button {
     margin-top: -2rem;
     padding: 0.5rem 1rem;
@@ -89,16 +92,20 @@ const goToAboutPage = () => {
     padding: 0 1rem;
     height: 100vh;
   }
+
   .overlay {
     max-width: 95%;
     padding: 0.6rem;
   }
+
   .overlay-title {
     font-size: 1.5rem;
   }
+
   .overlay-text {
     font-size: 0.85rem;
   }
+
   .overlay-button {
     padding: 0.4rem 0.8rem;
     font-size: 0.85rem;

@@ -33,7 +33,7 @@ onMounted(async () => {
       Get to know the people who make Northwind Traders what it is today.
     </BaseText>
     <div class="banner-full">
-      <img src="../assets/img/employees/product.jpg" alt="Team Banner" />
+      <img src="../assets/img/employees/product.jpg" alt="Team Banner"/>
     </div>
     <div class="team-grid">
       <div v-for="employee in employeesStore.employees" :key="employee.id" class="team-member">
@@ -173,15 +173,19 @@ onMounted(async () => {
   .hero {
     height: 40vh;
   }
+
   .team-grid {
     grid-template-columns: 1fr;
   }
+
   .banner-full img {
     height: 250px;
   }
+
   .team h2 {
     font-size: 2rem;
   }
+
   .team-intro {
     font-size: 0.95rem;
   }
@@ -195,18 +199,23 @@ onMounted(async () => {
   .team h2 {
     font-size: 1.5rem;
   }
+
   .team-intro {
     font-size: 0.9rem;
   }
+
   .team-member h3 {
     font-size: 1rem;
   }
+
   .job-title {
     font-size: 0.9rem;
   }
+
   .email_and_phone {
     font-size: 0.8rem;
   }
+
   .banner-full img {
     height: 200px;
   }

@@ -2,7 +2,7 @@
 import BaseTitle from "@/components/base/BaseTitle.vue";
 import BaseButton from "@/components/base/BaseButton.vue";
 import BaseText from "@/components/base/BaseText.vue";
-import { useRouter } from "vue-router";
+import {useRouter} from "vue-router";
 
 const router = useRouter();
 </script>

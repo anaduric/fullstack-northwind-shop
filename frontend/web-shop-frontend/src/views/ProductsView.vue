@@ -77,6 +77,7 @@ onUnmounted(() => {
   .shop-container {
     flex-direction: column;
   }
+
   .shop-container > *:first-child,
   .shop-container > *:last-child {
     width: 100%;
@@ -91,6 +92,7 @@ onUnmounted(() => {
     padding: 1.5rem;
     gap: 1.5rem;
   }
+
   .shop-container > * {
     width: 100%;
     max-width: 100%;
@@ -102,6 +104,7 @@ onUnmounted(() => {
     padding: 1rem;
     gap: 1rem;
   }
+
   .shop-container > * {
     width: 100%;
   }

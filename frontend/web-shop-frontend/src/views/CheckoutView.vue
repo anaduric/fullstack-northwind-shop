@@ -5,7 +5,7 @@ import BaseFormContainer from "@/components/base/BaseFormContainer.vue";
 import BaseForm from "@/components/base/BaseForm.vue";
 import BaseFormTitle from "@/components/base/BaseFormTitle.vue";
 import BaseFormLabel from "@/components/base/BaseFormLabel.vue";
-import { useRouter } from "vue-router";
+import {useRouter} from "vue-router";
 import {ref} from "vue";
 
 const router = useRouter();
@@ -51,7 +51,7 @@ const submitOrder = async () => {
   <BaseFormContainer>
     <BaseFormTitle class="base-form-title">Checkout</BaseFormTitle>
     <BaseForm @submit.prevent="submitOrder">
-    <BaseFormLabel for="ship_name">Full Name</BaseFormLabel>
+      <BaseFormLabel for="ship_name">Full Name</BaseFormLabel>
       <input id="ship_name" v-model="orderStore.ship_name" placeholder="Enter your full name" required/>
       <BaseFormLabel for="ship_address">Address</BaseFormLabel>
       <input id="ship_address" v-model="orderStore.ship_address" placeholder="Enter your address" required/>
@@ -132,20 +132,15 @@ BaseButton {
     font-size: 0.9rem;
   }
 
-  BaseButton {
-    padding: 0.45rem 0.9rem;
-    font-size: 0.9rem;
+  .payment-container {
+    display: flex;
+    justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
   input {
     padding: 0.5rem;
-    font-size: 0.85rem;
-  }
-
-  BaseButton {
-    padding: 0.4rem 0.8rem;
     font-size: 0.85rem;
   }
 

@@ -40,34 +40,34 @@ async function handleSubmit(e) {
 </script>
 
 <template>
- <BaseFormContainer>
-   <BaseHeaderTitle class="base-header-title">Add Product</BaseHeaderTitle>
-   <BaseForm @submit="handleSubmit($event)">
-     <BaseFormLabel>Category:</BaseFormLabel>
-     <select id="category" v-model="category">
-       <option value="Beverages">Beverages</option>
-       <option value="Condiments">Condiments</option>
-       <option value="Oil">Oil</option>
-       <option value="Jams, Preserves">Jams</option>
-       <option value="Baked Goods & Mixes">Baked Goods & Mixes</option>
-       <option value="Dried Fruit & Nuts">Dried Fruits & Nuts</option>
-       <option value="Canned Fruit & Vegetables">Canned Fruit & Vegetables</option>
-       <option value="Canned Meat">Canned Meat</option>
-       <option value="Candy">Candy</option>
-       <option value="Pasta">Pasta</option>
-       <option value="Grains">Grains</option>
-       <option value="Sauces">Sauces</option>
-       <option value="Cereal">Cereal</option>
-       <option value="Chips, Snacks">Chips, Snacks</option>
-       <option value="Soups">Soups</option>
-     </select>
-     <BaseFormLabel for="name">Product Name:</BaseFormLabel>
-     <input type="text" id="name" v-model="productName"/>
-     <BaseFormLabel for="list-price">List Price:</BaseFormLabel>
-     <input type="number" id="list-price" v-model="listPrice"/>
-     <BaseButton type="submit">Add</BaseButton>
-   </BaseForm>
- </BaseFormContainer>
+  <BaseFormContainer>
+    <BaseHeaderTitle class="base-header-title">Add Product</BaseHeaderTitle>
+    <BaseForm @submit="handleSubmit($event)">
+      <BaseFormLabel>Category:</BaseFormLabel>
+      <select id="category" v-model="category">
+        <option value="Beverages">Beverages</option>
+        <option value="Condiments">Condiments</option>
+        <option value="Oil">Oil</option>
+        <option value="Jams, Preserves">Jams</option>
+        <option value="Baked Goods & Mixes">Baked Goods & Mixes</option>
+        <option value="Dried Fruit & Nuts">Dried Fruits & Nuts</option>
+        <option value="Canned Fruit & Vegetables">Canned Fruit & Vegetables</option>
+        <option value="Canned Meat">Canned Meat</option>
+        <option value="Candy">Candy</option>
+        <option value="Pasta">Pasta</option>
+        <option value="Grains">Grains</option>
+        <option value="Sauces">Sauces</option>
+        <option value="Cereal">Cereal</option>
+        <option value="Chips, Snacks">Chips, Snacks</option>
+        <option value="Soups">Soups</option>
+      </select>
+      <BaseFormLabel for="name">Product Name:</BaseFormLabel>
+      <input type="text" id="name" v-model="productName"/>
+      <BaseFormLabel for="list-price">List Price:</BaseFormLabel>
+      <input type="number" id="list-price" v-model="listPrice"/>
+      <BaseButton type="submit">Add</BaseButton>
+    </BaseForm>
+  </BaseFormContainer>
 </template>
 
 <style scoped>

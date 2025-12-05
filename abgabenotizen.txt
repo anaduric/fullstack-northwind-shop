@@ -90,6 +90,7 @@ Einfache API-Authentifizierung (HTTP Basic Auth) ✓
     → Nur Lesen von Produkten & Erstellen von Orders ohne Login möglich.
     → Admin-Login (root / DeinSicheresPasswort) nötig für Produkt-Änderungen & Order-Übersicht.
     → Login-/Logout-Status im Pinia-Store, Anzeige in Navbar angepasst.
+! Einfache HTTP-Authentifizierung wurde entfernt. (stattdessen: tokens)
 
 Neue ProductDetailsView mit Bewertungsanzeige & Rating-Funktion. ✓
 
@@ -110,6 +111,23 @@ Admin-Store greift auf ProductsStore zu, lädt Produkte unabhängig von Filter/S
 2025-12-01:
 
 realistische API-Authentifizierung
-    - bcrypt: für Passwort-Hashing
-    - crypto (zufällige Werte erzeugen)
+    - bcrypt: für Passwort-Hashing (salt 12)
+    - crypto (zufällige Werte erzeugen) (48 bytes)
+    - 2 neue Tabellen in der Datenbank (sessions und users, siehe oben ↑)
+    - login, logout, register
+
+2025-12-?:
+
+payment Methods (/checkout):
+    - man kann zwischen 4 Zahlungsmethoden
+      wählen (diese werden in der Datenbank gespeichert)
+
+URL search params(/products):
+    - frontend: http://localhost:5173/products?name=cho
+    - backend: http://localhost:3000/products?name=cho
+    - decode/encodeURI:
+        - backend: http://localhost:3000/products?name=ch%o%
+        - frontend: http://localhost:5173/products?name=cho%
+
+
 

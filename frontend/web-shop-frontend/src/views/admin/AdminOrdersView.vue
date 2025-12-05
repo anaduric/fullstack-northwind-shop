@@ -25,7 +25,8 @@ function getSortedOrders() {
   <BaseHeader>
     <BaseHeaderTitle>Orders</BaseHeaderTitle>
     <BaseHeaderText>
-      View all orders with shipping information, including the order date, recipient name, address, city, and ZIP/postal code.
+      View all orders with shipping information, including the order date, recipient name, address, city, and ZIP/postal
+      code.
     </BaseHeaderText>
   </BaseHeader>
   <div class="filter">
@@ -88,7 +89,7 @@ function getSortedOrders() {
   text-align: center;
   border-radius: 12px;
   padding: 1rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .order-card .label {
