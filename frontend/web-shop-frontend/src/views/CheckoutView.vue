@@ -1,12 +1,16 @@
-<script setup lang="ts">
+<script setup>
 import {useOrderStore} from "@/stores/orders";
 import BaseButton from "@/components/base/BaseButton.vue";
 import BaseFormContainer from "@/components/base/BaseFormContainer.vue";
 import BaseForm from "@/components/base/BaseForm.vue";
 import BaseFormTitle from "@/components/base/BaseFormTitle.vue";
 import BaseFormLabel from "@/components/base/BaseFormLabel.vue";
+import { useRouter } from "vue-router";
+import {ref} from "vue";
 
+const router = useRouter();
 const orderStore = useOrderStore();
+const errorMessage = ref("");
 
 const paymentOptions = [
   {
@@ -30,13 +34,24 @@ const paymentOptions = [
     icon: "https://img.icons8.com/?size=100&id=wfyAcoQ8ExOv&format=png&color=000000",
   },
 ];
+
+const submitOrder = async () => {
+  const success = await orderStore.placeOrder();
+
+  if (success) {
+    await router.push("/order");
+  } else {
+    errorMessage.value = "Something went wrong. Please try again.";
+  }
+};
+
 </script>
 
 <template>
   <BaseFormContainer>
     <BaseFormTitle class="base-form-title">Checkout</BaseFormTitle>
-    <BaseForm @submit.prevent="orderStore.placeOrder">
-      <BaseFormLabel for="ship_name">Full Name</BaseFormLabel>
+    <BaseForm @submit.prevent="submitOrder">
+    <BaseFormLabel for="ship_name">Full Name</BaseFormLabel>
       <input id="ship_name" v-model="orderStore.ship_name" placeholder="Enter your full name" required/>
       <BaseFormLabel for="ship_address">Address</BaseFormLabel>
       <input id="ship_address" v-model="orderStore.ship_address" placeholder="Enter your address" required/>

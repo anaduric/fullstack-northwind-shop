@@ -3,16 +3,17 @@ import {useAdminStore} from '@/stores/admin';
 import BaseHeaderTitle from "@/components/base/BaseHeaderTitle.vue";
 import BaseHeader from "@/components/base/BaseHeader.vue";
 import BaseHeaderText from "@/components/base/BaseHeaderText.vue";
-import {onMounted} from "vue";
+import {ref, onMounted} from "vue";
 import BaseButton from "@/components/base/BaseButton.vue";
 import {useRouter} from "vue-router";
 
 const adminStore = useAdminStore();
 const router = useRouter();
 
-async function deleteProduct(id) {
-  if (!confirm("Are you sure you want to delete this product?")) return;
+const showDeleteConfirm = ref(false);
+const productToDelete = ref(null);
 
+async function deleteProduct(id) {
   const headers = {
     "Content-Type": "application/json",
     "Authorization": `Bearer ${adminStore.token}`
@@ -24,6 +25,16 @@ async function deleteProduct(id) {
   });
 
   await adminStore.loadProductsForAdmin();
+}
+
+function confirmDelete(product) {
+  productToDelete.value = product;
+  showDeleteConfirm.value = true;
+}
+
+function cancelDelete() {
+  productToDelete.value = null;
+  showDeleteConfirm.value = false;
 }
 
 onMounted(adminStore.loadProductsForAdmin)
@@ -52,7 +63,7 @@ onMounted(adminStore.loadProductsForAdmin)
           />
           <img src="https://img.icons8.com/?size=100&id=47258&format=png&color=000000"
                alt="Delete" class="icon-btn"
-               @click="deleteProduct(product.id)"
+               @click="confirmDelete(product)"
           />
         </div>
       </div>
@@ -69,9 +80,15 @@ onMounted(adminStore.loadProductsForAdmin)
       </BaseButton>
     </div>
   </div>
-
   <div v-else>
     Loading products...
+  </div>
+  <div v-if="showDeleteConfirm" class="delete-modal">
+    <p>Are you sure you want to delete this product?</p>
+    <div class="modal-actions">
+      <BaseButton @click="deleteProduct(productToDelete.id)">Yes</BaseButton>
+      <BaseButton @click="cancelDelete">No</BaseButton>
+    </div>
   </div>
 </template>
 
@@ -149,6 +166,34 @@ onMounted(adminStore.loadProductsForAdmin)
 
 .base-button {
   margin-top: 1.2rem;
+}
+
+.delete-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.delete-modal p {
+  background-color: #fff;
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #344F1F;
+}
+
+.modal-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
 }
 
 @media (max-width: 600px) {

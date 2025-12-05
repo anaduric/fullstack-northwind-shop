@@ -20,7 +20,7 @@ onMounted(async () => {
     <div class="hero-content">
       <BaseTitle>Northwind Traders</BaseTitle>
       <BaseText>
-        Connecting the world through quality and trust.
+        Connecting the world through quality.
       </BaseText>
     </div>
   </section>

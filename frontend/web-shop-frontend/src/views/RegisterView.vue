@@ -22,11 +22,15 @@ const handleRegister = async () => {
 
     if (response && response.message === "registered") {
       await router.push("/login");
+    } else if (response && response.message === "username exists") {
+      errorMessage.value = "Username already exists.";
     }
   } catch (err) {
+    errorMessage.value = "An unexpected error occurred.";
     console.error(err);
   }
 };
+
 </script>
 
 <template>
@@ -42,6 +46,9 @@ const handleRegister = async () => {
     <BaseHeaderTitle class="base-header-title">Sign Up</BaseHeaderTitle>
     <BaseForm @submit.prevent="handleRegister">
       <BaseFormLabel for="username">Username:</BaseFormLabel>
+      <div v-if="errorMessage" class="error-box">
+        {{ errorMessage }}
+      </div>
       <input v-model="username" type="text" id="username"/>
       <BaseFormLabel for="password">Password:</BaseFormLabel>
       <input v-model="password" :type="showPassword ? 'text' : 'password'" id="password"/>
@@ -102,6 +109,16 @@ BaseButton {
   font-size: 0.85rem;
   width: 100%;
   margin-top: 0.5rem;
+}
+
+.error-box {
+  background: rgba(52, 79, 31, 0.15);
+  color: #344F1F;
+  border: 1px solid #344F1F;
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
 }
 
 @media (max-width: 768px) {

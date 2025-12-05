@@ -13,6 +13,7 @@ import EditProductView from "@/views/admin/EditProductView.vue";
 import AddProductView from "@/views/admin/AddProductView.vue";
 import ProductDetailView from "@/views/ProductDetailView.vue";
 import RegisterView from "@/views/RegisterView.vue";
+import SuccessfulOrderView from "@/views/SuccessfulOrderView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,11 +21,12 @@ const router = createRouter({
     {path: "/", component: HomeView},
     {path: "/products", component: ProductsView},
     {path: "/product-detail/:id", component: ProductDetailView},
-    {path:"/about", component: AboutView},
-    {path:"/login", component: LoginView},
-    {path:"/register", component:RegisterView},
+    {path: "/about", component: AboutView},
+    {path: "/login", component: LoginView},
+    {path: "/register", component:RegisterView},
     {path: "/cart", component: CartView },
     {path: "/checkout", component: CheckoutView},
+    {path: "/order", component: SuccessfulOrderView},
     {path: "/admin", component: AdminView, meta: {requiresAuth: true }},
     {path: "/admin/orders", component: AdminOrdersView, meta: {requiresAuth: true }},
     {path: "/admin/products", component: AdminProductsView, meta: {requiresAuth: true }},
