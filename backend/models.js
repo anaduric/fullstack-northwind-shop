@@ -113,8 +113,8 @@ export async function deleteOrder(id) {
 }
 
 export async function addOrder(data) {
-    let sqlStatement = "INSERT INTO orders (order_date, ship_name, ship_city, ship_zip_postal_code, ship_address, payment_type) VALUES (?, ?, ?, ?, ?, ?)";
-    const params = [data.order_date, data.ship_name, data.ship_city, data.ship_zip_postal_code, data.ship_address, data.payment_type];
+    let sqlStatement = "INSERT INTO orders (order_date, ship_name, ship_city, ship_zip_postal_code, ship_address, payment_type, discount_code, discount_percent) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    const params = [data.order_date, data.ship_name, data.ship_city, data.ship_zip_postal_code, data.ship_address, data.payment_type, data.discount_code || null, data.discount_percent || 0];
     const [result] = await dbConn.query(sqlStatement, params);
     return result;
 }
@@ -178,6 +178,12 @@ export async function createSession(userId, token) {
     return result;
 }
 
+export async function deleteSession(token) {
+    const sql = "DELETE FROM sessions WHERE session_token = ?";
+    const params = [token];
+    await dbConn.query(sql, params);
+}
+
 export async function getSessionByToken(token) {
     const sql = "SELECT * FROM sessions WHERE session_token = ?";
     const params = [token];
@@ -185,8 +191,9 @@ export async function getSessionByToken(token) {
     return rows[0];
 }
 
-export async function deleteSession(token) {
-    const sql = "DELETE FROM sessions WHERE session_token = ?";
-    const params = [token];
-    await dbConn.query(sql, params);
+export async function validateDiscountCode(code){
+    const sql = "SELECT * FROM discount_codes WHERE code = ? AND (expires_at IS NULL OR expires_at > NOW()) AND used < max_uses";
+    const params = [code];
+    const [rows] = await dbConn.query(sql, params);
+    return rows[0] || null;
 }

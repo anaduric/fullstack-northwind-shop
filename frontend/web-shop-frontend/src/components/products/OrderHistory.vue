@@ -12,22 +12,19 @@ function formatDate(dateStr) {
   <div class="history">
     <h4>Previous Orders:</h4>
     <ul v-if="ordersStore.ordersHistory && ordersStore.ordersHistory.length > 0">
-      <li
-          v-for="order in ordersStore.ordersHistory"
-          :key="order.orderId"
-          class="history-item"
-      >
+      <li v-for="order in ordersStore.ordersHistory" :key="order.orderId" class="history-item">
         <div class="history-summary">
           <span class="history-date">{{ formatDate(order.date) }}</span>
-          <span class="history-total">${{ Number(order.total).toFixed(2) }}</span>
+          <span class="history-total">
+      ${{ (order.total * (1 - (order.discount_percent || 0) / 100)).toFixed(2) }}
+    </span>
+          <span v-if="order.discount_percent > 0" class="history-discount">
+      -{{ order.discount_percent }}%
+    </span>
           <span class="history-items">{{ order.items.length }} items</span>
         </div>
         <ul class="history-sublist">
-          <li
-              v-for="item in order.items"
-              :key="item.id"
-              class="history-product"
-          >
+          <li v-for="item in order.items" :key="item.id" class="history-product">
             {{ item.quantity }} × {{ item.product_name }}
           </li>
         </ul>

@@ -87,3 +87,13 @@ export async function registerUser(username, password) {
 
     return await res.json();
 }
+
+export async function validateDiscountCode(code){
+    const res = await fetch("http://localhost:3000/discount/validate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ code })
+    });
+
+    return await res.json();
+}

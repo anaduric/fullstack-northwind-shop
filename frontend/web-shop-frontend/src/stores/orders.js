@@ -3,6 +3,7 @@
 import { defineStore } from "pinia";
 import { useCartStore } from "./cart";
 import { ref } from "vue";
+import {validateDiscountCode} from "@/api/northwind-api.js";
 
 export const useOrderStore = defineStore("order", () => {
     const cartStore = useCartStore();
@@ -12,6 +13,8 @@ export const useOrderStore = defineStore("order", () => {
     const ship_city = ref("");
     const ship_zip_postal_code = ref("");
     const payment_type = ref("");
+    const discountCode = ref("");
+    const discountPercent = ref(0);
 
     const ordersHistory = ref(JSON.parse(sessionStorage.getItem("ordersHistory") || "[]"));
 
@@ -27,7 +30,9 @@ export const useOrderStore = defineStore("order", () => {
                 ship_address: ship_address.value,
                 ship_city: ship_city.value,
                 ship_zip_postal_code: ship_zip_postal_code.value,
-                payment_type: payment_type.value
+                payment_type: payment_type.value,
+                discount_code: discountCode.value,
+                discount_percent: discountPercent.value
             };
 
             const res = await fetch("http://localhost:3000/orders", {
@@ -55,7 +60,8 @@ export const useOrderStore = defineStore("order", () => {
                 orderId: createdOrder.insertId,
                 items: [...cartStore.items],
                 total: cartStore.getTotalPrice(),
-                date: orderData.order_date
+                discount_percent: discountPercent.value,
+                discountCode: discountCode.value
             });
             saveHistory();
 
@@ -68,13 +74,28 @@ export const useOrderStore = defineStore("order", () => {
         }
     }
 
+    const checkCode = async () => {
+        const res = await validateDiscountCode(discountCode.value);
+
+        if (res.error) {
+            discountPercent.value = 0;
+            return false;
+        }
+
+        discountPercent.value = res.discount_percent;
+        return true;
+    };
+
     return {
         ship_name,
         ship_address,
         ship_city,
         ship_zip_postal_code,
         payment_type,
+        discountCode,
+        discountPercent,
         ordersHistory,
-        placeOrder
+        placeOrder,
+        checkCode
     };
 });

@@ -3,6 +3,19 @@ import {getProducts, countProducts, updateProduct, getProductById, addProduct, d
 
 const router = express.Router();
 
+async function requireAuth(req) {
+    const authHeader = req.headers.authorization;
+    if (!authHeader) return null;
+
+    const [type, token] = authHeader.split(" ");
+    if (type !== "Bearer" || !token) return null;
+
+    const session = await getSessionByToken(token);
+    if (!session) return null;
+
+    return session;
+}
+
 router.get("/", async (req, res) => {
     const options = {};
 
@@ -25,22 +38,30 @@ router.get("/:id", async (req,res) => {
 });
 
 router.delete("/:id", async (req, res) => {
+    const session = await requireAuth(req, res);
+    if (!session) return res.status(401).json({ error: "Unauthorized" });
+
     const id = Number(req.params.id);
     await deleteProduct(id);
-    res.send();
+    res.status(200).json({ message: "Product deleted" });
 });
 
 router.post("/", async (req, res) => {
-    const data = req.body;
-    await addProduct(data);
-    res.send();
+    const session = await requireAuth(req, res);
+    if (!session) return res.status(401).json({ error: "Unauthorized" });
+
+    await addProduct({ ...req.body, created_by: session.user_id });
+    res.status(201).json({ message: "Product added" });
 });
 
+
 router.put("/:id", async (req, res) => {
+    const session = await requireAuth(req, res);
+    if (!session) return res.status(401).json({ error: "Unauthorized" });
+
     const id = Number(req.params.id);
-    const data = req.body;
-    await updateProduct(id, data);
-    res.send();
+    await updateProduct(id, req.body);
+    res.status(200).json({ message: "Product updated" });
 });
 
 export default router;

@@ -36,15 +36,23 @@ const paymentOptions = [
 ];
 
 const submitOrder = async () => {
-  const success = await orderStore.placeOrder();
-
-  if (success) {
-    await router.push("/order");
-  } else {
-    errorMessage.value = "Something went wrong. Please try again.";
+  const valid = await orderStore.checkCode();
+  if (!valid && orderStore.discountCode) {
+    alert("Invalid discount code");
+    return;
   }
+
+  const success = await orderStore.placeOrder();
+  if (success) await router.push("/order");
+  else errorMessage.value = "Something went wrong.";
 };
 
+async function applyDiscount() {
+  const valid = await orderStore.checkCode();
+  if (!valid && orderStore.discountCode) {
+    alert("Invalid discount code");
+  }
+}
 </script>
 
 <template>
@@ -69,6 +77,15 @@ const submitOrder = async () => {
           <img :src="option.icon" :alt="option.label"/>
           <span>{{ option.label }}</span>
         </div>
+      </div>
+      <BaseFormLabel for="discount">Discount Code</BaseFormLabel>
+      <div>
+        <input id="discount" v-model="orderStore.discountCode" placeholder="Enter discount code">
+        <BaseButton @click.prevent="applyDiscount" class="apply-button">Apply</BaseButton>
+      </div>
+      <div v-if="orderStore.discountPercent > 0"> Code applied: <b>{{
+          orderStore.discountCode
+        }}</b> ({{ orderStore.discountPercent }}% off)
       </div>
       <BaseButton type="submit">Place Order</BaseButton>
     </BaseForm>
@@ -124,6 +141,10 @@ BaseButton {
   display: block;
   margin-top: 0.3rem;
   font-size: 0.9rem;
+}
+
+.apply-button {
+  margin-top: 1rem;
 }
 
 @media (max-width: 768px) {
