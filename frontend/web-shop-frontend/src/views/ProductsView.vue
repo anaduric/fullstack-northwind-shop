@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import {useProductsStore} from '@/stores/products'
 import {onMounted, onUnmounted} from 'vue'
 import {ref} from "vue";

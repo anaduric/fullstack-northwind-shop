@@ -1,7 +1,7 @@
-import { defineStore } from "pinia";
-import { ref } from "vue";
+import {defineStore} from "pinia";
+import {ref} from "vue";
 import {fetchOrders, loginUser, logoutUser} from "@/api/northwind-api.js";
-import { useProductsStore } from "@/stores/products.js";
+import {useProductsStore} from "@/stores/products.js";
 
 export const useAdminStore = defineStore("admin", () => {
     const orders = ref([]);

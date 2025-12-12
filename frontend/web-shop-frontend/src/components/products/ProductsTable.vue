@@ -1,6 +1,6 @@
 <script setup>
-import { useProductsStore } from "@/stores/products";
-import { useCartStore } from "@/stores/cart";
+import {useProductsStore} from "@/stores/products";
+import {useCartStore} from "@/stores/cart";
 import BaseTable from "@/components/base/BaseTable.vue";
 import BaseTableHead from "@/components/base/BaseTableHead.vue";
 import BaseTableData from "@/components/base/BaseTableData.vue";
@@ -56,7 +56,7 @@ function addProductToCart(product) {
     <p v-else class="no-products-message">
       No products found matching your search.
     </p>
-    <ProductsPagination />
+    <ProductsPagination/>
   </div>
 </template>
 

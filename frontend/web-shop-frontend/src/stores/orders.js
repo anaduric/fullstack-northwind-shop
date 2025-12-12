@@ -1,8 +1,8 @@
 // noinspection JSConstantReassignment,JSUnresolvedReference
 
-import { defineStore } from "pinia";
-import { useCartStore } from "./cart";
-import { ref } from "vue";
+import {defineStore} from "pinia";
+import {useCartStore} from "./cart";
+import {ref} from "vue";
 import {validateDiscountCode} from "@/api/northwind-api.js";
 
 export const useOrderStore = defineStore("order", () => {
@@ -37,7 +37,7 @@ export const useOrderStore = defineStore("order", () => {
 
             const res = await fetch("http://localhost:3000/orders", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {"Content-Type": "application/json"},
                 body: JSON.stringify(orderData)
             });
 
@@ -46,7 +46,7 @@ export const useOrderStore = defineStore("order", () => {
             for (const item of cartStore.items) {
                 await fetch("http://localhost:3000/order-details", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: {"Content-Type": "application/json"},
                     body: JSON.stringify({
                         order_id: createdOrder.insertId,
                         product_id: item.id,
@@ -60,6 +60,7 @@ export const useOrderStore = defineStore("order", () => {
                 orderId: createdOrder.insertId,
                 items: [...cartStore.items],
                 total: cartStore.getTotalPrice(),
+                date: orderData.order_date,
                 discount_percent: discountPercent.value,
                 discountCode: discountCode.value
             });

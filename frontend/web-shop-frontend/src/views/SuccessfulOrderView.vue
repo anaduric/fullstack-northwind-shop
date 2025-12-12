@@ -20,8 +20,10 @@ function toggleOrderHistory() {
   </div>
   <BaseTitle>We've received your order!</BaseTitle>
   <BaseHeaderText class="base-text">
-    Thank you for shopping with Northwind! You'll find a summary of your recent purchase bellow!
-    Please allow up to <b>2 business days</b> (excluding weekends and holidays) to process and ship your order!
+    Thank you for shopping with Northwind! Please allow up to <b>2 business days</b> (excluding weekends and holidays)
+    to process and ship your order!
+  </BaseHeaderText>
+  <BaseHeaderText class="promo">Enjoy a 10% discount on your next purchase with promo code <b>NORTH10</b>
   </BaseHeaderText>
   <div class="buttons">
     <BaseButton @click="toggleOrderHistory">See Orders</BaseButton>
@@ -64,5 +66,13 @@ function toggleOrderHistory() {
   justify-content: center;
   margin-top: 1.5rem;
   gap: 1.5rem;
+}
+
+.promo {
+  margin-top: 1rem;
+  background-color: #F2EAD3;
+  border-radius: 40px;
+  border-left: 4px solid #ffbe46;
+  box-shadow: 0 1px 4px rgba(52, 79, 31, 0.1);
 }
 </style>

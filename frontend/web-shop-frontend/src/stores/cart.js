@@ -1,7 +1,7 @@
-import { defineStore } from "pinia";
-import { ref } from "vue";
+import {defineStore} from "pinia";
+import {ref} from "vue";
 
-export const useCartStore = defineStore("cart", function() {
+export const useCartStore = defineStore("cart", function () {
     const storedItems = localStorage.getItem("cartItems");
     const items = ref(storedItems ? JSON.parse(storedItems) : []);
 

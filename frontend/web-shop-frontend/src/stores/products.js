@@ -1,5 +1,5 @@
-import { defineStore } from "pinia";
-import { fetchProducts } from "@/api/northwind-api.js";
+import {defineStore} from "pinia";
+import {fetchProducts} from "@/api/northwind-api.js";
 import {ref} from "vue";
 
 export const useProductsStore = defineStore("products", () => {

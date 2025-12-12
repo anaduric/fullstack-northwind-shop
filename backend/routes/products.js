@@ -38,7 +38,7 @@ router.get("/:id", async (req,res) => {
 });
 
 router.delete("/:id", async (req, res) => {
-    const session = await requireAuth(req, res);
+    const session = await requireAuth(req);
     if (!session) return res.status(401).json({ error: "Unauthorized" });
 
     const id = Number(req.params.id);
@@ -47,7 +47,7 @@ router.delete("/:id", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
-    const session = await requireAuth(req, res);
+    const session = await requireAuth(req);
     if (!session) return res.status(401).json({ error: "Unauthorized" });
 
     await addProduct({ ...req.body, created_by: session.user_id });
@@ -56,7 +56,7 @@ router.post("/", async (req, res) => {
 
 
 router.put("/:id", async (req, res) => {
-    const session = await requireAuth(req, res);
+    const session = await requireAuth(req);
     if (!session) return res.status(401).json({ error: "Unauthorized" });
 
     const id = Number(req.params.id);
