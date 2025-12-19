@@ -1,5 +1,5 @@
 import express from "express";
-import {getProducts, countProducts, updateProduct, getProductById, addProduct, deleteProduct} from "../models.js";
+import {getProducts, getSessionByToken, countProducts, updateProduct, getProductById, addProduct, deleteProduct} from "../models.js";
 
 const router = express.Router();
 
