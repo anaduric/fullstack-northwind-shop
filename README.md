@@ -186,6 +186,10 @@ npm run test
 - Die Datenbankzugangsdaten stehen aktuell direkt in `backend/db.js`, für eine produktive Umgebung sollten diese über Umgebungsvariablen (`.env`) verwaltet werden
 - Admin-Zugang und normale Nutzeraccounts sind aktuell nicht klar voneinander getrennt
 
+## Entwicklungsverlauf
+
+Ein detailliertes, chronologisches Protokoll aller Entwicklungsschritte findet sich in [DEVLOG.md](./DEVLOG.md).
+
 ## Autor
 
 **Ana Duric**
