@@ -52,9 +52,21 @@ Entwickelt im Rahmen der Ausbildung bei CODERS.BAY Vienna.
 | Passwort-Hashing | bcryptjs          |
 | CORS             | cors              |
 
+### Infrastruktur
+
+| Bereich | Technologie    |
+|---------|----------------|
+| Setup   | Docker Compose |
+
 ## Projektstruktur
 
 ```
+├── docker-compose.yml
+├── db/
+│   └── init/
+│       ├── 01-northwind-schema.sql
+│       ├── 02-northwind-data.sql
+│       └── 03-custom-tables.sql
 ├── backend/
 │   ├── routes/
 │   │   ├── products.js       # Produkt CRUD
@@ -65,13 +77,21 @@ Entwickelt im Rahmen der Ausbildung bei CODERS.BAY Vienna.
 │   │   ├── auth.js           # Register, Login, Logout
 │   │   └── discount.js       # Rabattcode-Prüfung
 │   ├── db.js                 # MySQL Verbindung
+│   ├── models.js             # Datenmodelle
 │   ├── server.js             # Express App Setup
-│   └── tests.js              # Automatisierte API Tests
+│   └── tests.js              # API Tests
 └── frontend/
     └── web-shop-frontend/
+        ├── index.html
+        ├── vite.config.js
         └── src/
+            ├── main.js
+            ├── App.vue
             ├── api/               # API Client (northwind-api.js)
             ├── stores/            # Pinia Stores: cart, products, orders, admin, ratings, employees
+            ├── assets/
+            │   ├── img/
+            │   └── video/
             ├── components/
             │   ├── base/          # Wiederverwendbare Base-Komponenten
             │   └── products/      # ProductsTable, MiniCart, OrderHistory, Pagination, Filter
@@ -108,53 +128,30 @@ Entwickelt im Rahmen der Ausbildung bei CODERS.BAY Vienna.
 
 ### Voraussetzungen
 
-- Node.js
-- MySQL mit importierter Northwind-Datenbank
+- Docker & Docker Compose
 
-### Datenbank vorbereiten
+### Mit Docker starten (empfohlen)
 
-Zusätzlich zur Standard-Northwind-Datenbank werden folgende Tabellen benötigt:
-
-```sql
-USE northwind;
-
-CREATE TABLE ratings (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  product_id INT NOT NULL,
-  rating TINYINT NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (product_id) REFERENCES products(id)
-);
-
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE sessions (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    session_token VARCHAR(255) NOT NULL UNIQUE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
-
-CREATE TABLE discount_codes (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    code VARCHAR(50) UNIQUE NOT NULL,
-    discount_percent INT NOT NULL,
-    expires_at DATETIME NULL,
-    max_uses INT DEFAULT 1,
-    used INT DEFAULT 0
-);
-
-ALTER TABLE orders ADD discount_code VARCHAR(50) NULL;
-ALTER TABLE orders ADD discount_percent INT DEFAULT 0;
+```bash
+docker compose up -d
 ```
 
-### Backend starten
+Das startet automatisch drei Container:
+
+- **db** — MySQL mit vollständig importierter Northwind-Datenbank samt Testdaten und den projekteigenen Zusatztabellen (`ratings`, `users`, `sessions`, `discount_codes`)
+- **backend** — Express API auf `http://localhost:3000`
+- **frontend** — Vue-App auf `http://localhost:5173`
+
+Beim allerersten Start (leeres Datenbank-Volume) werden die SQL-Dateien aus `db/init/` automatisch eingespielt. Zum kompletten Zurücksetzen der Datenbank:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+### Ohne Docker (manuelles Setup)
+
+Falls lieber lokal ohne Docker gearbeitet wird, müssen Node.js und eine lokale MySQL-Installation mit importierter Northwind-Datenbank vorhanden sein. Die drei SQL-Dateien aus `db/init/` (in dieser Reihenfolge) manuell einspielen, danach:
 
 ```bash
 cd backend
@@ -162,17 +159,11 @@ npm install
 npm run dev
 ```
 
-Läuft standardmäßig auf `http://localhost:3000`
-
-### Frontend starten
-
 ```bash
 cd frontend/web-shop-frontend
 npm install
 npm run dev
 ```
-
-Läuft standardmäßig auf `http://localhost:5173`
 
 ### Tests ausführen
 
