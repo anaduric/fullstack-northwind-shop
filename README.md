@@ -180,8 +180,3 @@ npm run test
 ## Entwicklungsverlauf
 
 Ein detailliertes, chronologisches Protokoll aller Entwicklungsschritte findet sich in [DEVLOG.md](./DEVLOG.md).
-
-## Autor
-
-**Ana Duric**
-CODERS.BAY Vienna, FIA Abschlussprojekt 2026
